@@ -168,7 +168,6 @@ L["Adjusts the target nameplate’s scale, applied multiplicatively with the glo
 L["Friendly Scale Factor"] = "Множитель масштаба союзников"
 L["Adjusts friendly nameplate scale, applied multiplicatively with the global scale. Affects the visual size and the clickbox."] = "Регулирует масштаб индикаторов союзников, применяется вместе с глобальным масштабом. Влияет на визуальный размер и область клика."
 L["Non-target Opacity"] = "Прозрачность не выбранных целей"
-L["Overrides non-target nameplate opacity. May increase CPU usage depending on the number of visible nameplates."] = "Переопределяет прозрачность индикаторов целей, которые не выбраны. Может увеличить нагрузку на ЦП в зависимости от количества видимых индикаторов."
 L["Enemy Plate"] = "Индикатор противника"
 L["Friendly Plate"] = "Индикатор союзника"
 L["Clickbox"] = "Область клика"

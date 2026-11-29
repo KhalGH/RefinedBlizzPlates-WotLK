@@ -170,7 +170,6 @@ L["Adjusts the target nameplate’s scale, applied multiplicatively with the glo
 L["Friendly Scale Factor"] = "友方名條縮放"
 L["Adjusts friendly nameplate scale, applied multiplicatively with the global scale. Affects the visual size and the clickbox."] = "調整友方名條縮放比例，數值與全局縮放相乘，並影響外觀大小與點擊區域。"
 L["Non-target Opacity"] = "未選取目標透明度"
-L["Overrides non-target nameplate opacity. May increase CPU usage depending on the number of visible nameplates."] = "覆蓋未選取目標姓名板的透明度。可能會依可見姓名板的數量增加 CPU 使用量。"
 L["Enemy Plate"] = "敵對姓名板"
 L["Friendly Plate"] = "友方姓名板"
 L["Clickbox"] = "點擊區域"

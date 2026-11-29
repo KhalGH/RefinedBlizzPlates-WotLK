@@ -168,7 +168,6 @@ L["Adjusts the target nameplate’s scale, applied multiplicatively with the glo
 L["Friendly Scale Factor"] = true
 L["Adjusts friendly nameplate scale, applied multiplicatively with the global scale. Affects the visual size and the clickbox."] = true
 L["Non-target Opacity"] = true
-L["Overrides non-target nameplate opacity. May increase CPU usage depending on the number of visible nameplates."] = true
 L["Enemy Plate"] = true
 L["Friendly Plate"] = true
 L["Clickbox"] = true

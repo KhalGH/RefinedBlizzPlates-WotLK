@@ -168,7 +168,6 @@ L["Adjusts the target nameplate’s scale, applied multiplicatively with the glo
 L["Friendly Scale Factor"] = "Factor de Escala de Aliados"
 L["Adjusts friendly nameplate scale, applied multiplicatively with the global scale. Affects the visual size and the clickbox."] = "Ajusta la escala de placas amistosas, aplicada multiplicativamente con la escala global. Afecta el tamaño visual y la zona clickeable."
 L["Non-target Opacity"] = "Opacidad de no-objetivos"
-L["Overrides non-target nameplate opacity. May increase CPU usage depending on the number of visible nameplates."] = "Sobrescribe la opacidad de las placas de no-objetivos. Puede aumentar el uso de CPU según la cantidad de placas visibles."
 L["Enemy Plate"] = "Placa enemiga"
 L["Friendly Plate"] = "Placa amistosa"
 L["Clickbox"] = "Área Clickeable"

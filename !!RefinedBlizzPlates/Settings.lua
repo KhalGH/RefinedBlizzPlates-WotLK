@@ -6,7 +6,6 @@ if C_NamePlate and C_NamePlate.GetNamePlateForUnit then
 	RBP.hasModernEngine = true
 	RBP.hasLegacyStacking = GetCVar("nameplateOriginPos") ~= nil
 	RBP.hasModernStacking = GetCVar("nameplatePlacement") ~= nil
-	RBP.hasAlphaOverride = GetCVar("nameplateNonTargetAlpha") ~= nil
 	RBP.hasClickboxModifier = GetCVar("nameplateHitboxAnchor") ~= nil
 end
 
@@ -22,7 +21,6 @@ RBP.dbp.globalOffsetY = 21 -- Global offset Y for nameplates
 RBP.dbp.targetScale = 1    -- Target scale factor
 RBP.dbp.friendlyScale = 1  -- Friendly scale factor
 -- Non-target
-RBP.dbp.modNonTargetAlpha = false
 RBP.dbp.nonTargetAlpha_enemy = 0.5
 RBP.dbp.nonTargetAlpha_friendly = 0.5
 RBP.dbp.nonTargetAlpha_barless = 0.5
@@ -585,23 +583,14 @@ RBP.MainOptionTable = {
 						RBP:UpdateClickboxAttributes()
 					end,
 				},
-				lineBreak16 = {order = 33, type = "description", name = "", hidden = function() return RBP.hasAlphaOverride end},
-				lineBreak17 = {order = 34, type = "description", name = "", hidden = function() return RBP.hasAlphaOverride end},
+				lineBreak16 = {order = 33, type = "description", name = ""},
+				lineBreak17 = {order = 34, type = "description", name = ""},
 				nonTargetAlpha_header = {
 					order = 35,
 					type = "header",
 					name = L["Non-target Opacity"],
-					hidden = function() return RBP.hasAlphaOverride end,
 				},
-				lineBreak18 = {order = 36, type = "description", name = "", hidden = function() return RBP.hasAlphaOverride end},
-				modNonTargetAlpha = {
-					order = 37,
-					type = "toggle",
-					name = L["Enable"],
-					desc = L["Overrides non-target nameplate opacity. May increase CPU usage depending on the number of visible nameplates."],
-					hidden = function() return RBP.hasAlphaOverride end,
-				},
-				lineBreak19 = {order = 38, type = "description", name = "", hidden = function() return RBP.hasAlphaOverride end},
+				lineBreak18 = {order = 36, type = "description", name = ""},
 				nonTargetAlpha_enemy = {
 					order = 39,
 					type = "range",
@@ -614,8 +603,6 @@ RBP.MainOptionTable = {
 						RBP.dbp[info[#info]] = val
 						RBP:UpdateAllNonTargetAlpha()
 					end,
-					disabled = function() return not RBP.dbp.modNonTargetAlpha end,
-					hidden = function() return RBP.hasAlphaOverride end,
 				},
 				nonTargetAlpha_friendly = {
 					order = 40,
@@ -629,8 +616,6 @@ RBP.MainOptionTable = {
 						RBP.dbp[info[#info]] = val
 						RBP:UpdateAllNonTargetAlpha()
 					end,
-					disabled = function() return not RBP.dbp.modNonTargetAlpha end,
-					hidden = function() return RBP.hasAlphaOverride end,
 				},
 				nonTargetAlpha_barless = {
 					order = 41,
@@ -644,8 +629,6 @@ RBP.MainOptionTable = {
 						RBP.dbp[info[#info]] = val
 						RBP:UpdateAllNonTargetAlpha()
 					end,
-					disabled = function() return not RBP.dbp.modNonTargetAlpha end,
-					hidden = function() return RBP.hasAlphaOverride end,
 				},
 				nonTargetAlpha_totem = {
 					order = 42,
@@ -659,8 +642,6 @@ RBP.MainOptionTable = {
 						RBP.dbp[info[#info]] = val
 						RBP:UpdateAllNonTargetAlpha()
 					end,
-					disabled = function() return not RBP.dbp.modNonTargetAlpha end,
-					hidden = function() return RBP.hasAlphaOverride end,
 				},
 				lineBreak20 = {order = 43, type = "description", name = ""},
 				lineBreak21 = {order = 44, type = "description", name = ""},

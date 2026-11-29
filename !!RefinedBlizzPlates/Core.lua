@@ -34,7 +34,8 @@ local PlateOnHide = RBP.PlateOnHide
 
 -- Backup of native frame methods
 local WorldFrame_GetChildren = WorldFrame.GetChildren
-local GetParent = EventHandler.GetParent
+local WorldFrame_GetNumChildren = WorldFrame.GetNumChildren
+local VirtualCount = 0
 
 --- Parents all plate children to the Virtual, and saves references to them in the plate.
 -- @ param Plate  Original nameplate children are being removed from.
@@ -61,23 +62,28 @@ local function ReparentRegions(Plate, ...)
 	end
 end
 
---- Adds and skins a new nameplate.
+-- Adds and skins a new nameplate.
+-- Virtual is parented to WorldFrame instead of the nameplate, a technique that considerably reduces the
+-- overhead of the nameplate's render hierarchy, whose impact grew with the number of nameplates on screen.
+-- It no longer inherits the plate's alpha, scale or depth, so they are calculated and assigned explicitly.
 -- @ param Plate  Newly found default nameplate to be hooked.
-
 local function PlateAdd(Plate)
-	local Virtual = CreateFrame("Frame", nil, Plate)
+	local Virtual = CreateFrame("Frame", nil, WorldFrame)
 	Plate.VirtualPlate = Virtual
 	Virtual.RealPlate = Plate
 	VirtualPlates[Plate] = Virtual
+	VirtualCount = VirtualCount + 1
 	
 	CheckNameplateSize(Plate)
 
 	Virtual:SetFrameLevel(Plate:GetFrameLevel())
 	Virtual:Hide() -- Gets explicitly shown on plate show
-	Virtual:SetPoint("TOP")
+	Virtual:SetPoint("TOP", Plate, "TOP")
 	Virtual:SetSize(RBP.NP_WIDTH, RBP.NP_HEIGHT)
 	ReparentChildren(Plate, Plate:GetChildren())
 	ReparentRegions(Plate, Plate:GetRegions())
+	Plate.RBP_probe = CreateFrame("Frame", nil, Plate)
+	Plate.RBP_probe:Hide()
 	Virtual:SetScale(RBP.dbp.globalScale or 1)
 	Virtual:EnableDrawLayer("HIGHLIGHT") -- Allows the highlight to show without enabling mouse events
 
@@ -108,15 +114,15 @@ end
 
 local ChildCount, NewChildCount = 0
 local function WorldFrameOnUpdate(self)
-	NewChildCount = self:GetNumChildren()
+	NewChildCount = WorldFrame_GetNumChildren(self)
 	if ChildCount ~= NewChildCount then
 		for i = ChildCount + 1, NewChildCount do
 			local child = select(i, WorldFrame_GetChildren(self))
-			if not VirtualPlates[child] and IsNamePlate(child) then
+			if not VirtualPlates[child] and not child.RealPlate and IsNamePlate(child) then
 				PlateAdd(child)
 			end
 		end
-		ChildCount = NewChildCount
+		ChildCount = WorldFrame_GetNumChildren(self)
 	end
 end
 
@@ -124,10 +130,13 @@ do
 	local Children = {}
 	--- Filters the results of WorldFrame:GetChildren to replace plates with their virtuals.
 	local function ReplaceChildren(...)
-		local Count = select("#", ...)
-		for Index = 1, Count do
+		local Count = 0
+		for Index = 1, select("#", ...) do
 			local Frame = select(Index, ...)
-			Children[Index] = Frame.VirtualPlate or Frame
+			if not Frame.RealPlate then
+				Count = Count + 1
+				Children[Count] = Frame.VirtualPlate or Frame
+			end
 		end
 		for Index = Count + 1, #Children do -- Remove any extras from the last call
 			Children[Index] = nil
@@ -139,6 +148,10 @@ do
 	function WorldFrame:GetChildren(...)
 		return ReplaceChildren(WorldFrame_GetChildren(self, ...))
 	end
+
+	function WorldFrame:GetNumChildren()
+		return WorldFrame_GetNumChildren(self) - VirtualCount
+	end
 end
 
 WorldFrame:HookScript("OnUpdate", WorldFrameOnUpdate) -- First OnUpdate handler to run
@@ -147,7 +160,7 @@ do
 	--- Add method overrides to be applied to plates' Virtuals.
 	local function AddPlateOverride(MethodName)
 		PlateOverrides[MethodName] = function(self, ...)
-			local Plate = GetParent(self)
+			local Plate = self.RealPlate
 			return Plate[MethodName]( Plate, ... )
 		end
 	end
@@ -169,7 +182,7 @@ do
 	--- Redirects all SetScript calls for the OnUpdate handler to the original plate.
 	function PlateOverrides:SetScript(Script, Handler, ...)
 		if type(Script) == "string" and Script:lower() == "onupdate" then
-			local Plate = GetParent(self)
+			local Plate = self.RealPlate
 			Plate.OnUpdate = Handler
 			return Plate:SetScript(Script, Handler and OnUpdateOverride or nil, ...)
 		else
@@ -181,7 +194,7 @@ do
 	--- Redirects calls to GetScript for the OnUpdate handler to the original plate's script.
 	function PlateOverrides:GetScript(Script, ...)
 		if type(Script) == "string" and Script:lower() == "onupdate" then
-			return GetParent(self).OnUpdate
+			return self.RealPlate.OnUpdate
 		else
 			return GetScript(self, Script, ...)
 		end
@@ -192,7 +205,7 @@ do
 	-- Also passes the virtual to the hook script instead of the plate.
 	function PlateOverrides:HookScript(Script, Handler, ...)
 		if type(Script) == "string" and Script:lower() == "onupdate" then
-			local Plate = GetParent(self)
+			local Plate = self.RealPlate
 			if Plate.OnUpdate then
 				-- Hook old OnUpdate handler
 				local Backup = Plate.OnUpdate;

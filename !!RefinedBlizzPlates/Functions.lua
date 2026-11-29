@@ -4,7 +4,6 @@ local L = RBP.L
 local hasModernEngine = RBP.hasModernEngine
 local hasLegacyStacking = RBP.hasLegacyStacking
 local hasModernStacking = RBP.hasModernStacking
-local hasAlphaOverride = RBP.hasAlphaOverride
 
 ----------------------------- API -----------------------------
 local pairs, ipairs, unpack, tonumber, tostring, select, next, math_exp, math_floor, math_abs, string_format, string_char, string_sub, table_insert, GetCVar, sort, wipe, WorldFrame, CreateFrame, UnitCastingInfo, UnitChannelInfo, UnitName, UnitClass, UnitIsUnit, UnitCanAttack, GetNumArenaOpponents, GetNumPartyMembers, GetNumRaidMembers, GetRaidRosterInfo, ToggleFrame, C_NamePlate =
@@ -32,7 +31,6 @@ local EventHandler = CreateFrame("Frame", nil, WorldFrame)
 local SetFrameLevel = EventHandler.SetFrameLevel
 local SetScale = EventHandler.SetScale
 local SetAlpha = EventHandler.SetAlpha
-local GetAlpha = EventHandler.GetAlpha
 
 -- Status Flags
 RBP.hasTarget = false
@@ -284,7 +282,6 @@ local function InitBarTextures(Virtual)
 	Virtual.RBP_ogHealthBarBorder:Hide()
 	Virtual.RBP_ogNameText:SetPoint("BOTTOM", Virtual, "CENTER")
 	Virtual.RBP_ogNameText:Hide()
-	Virtual.RBP_ogCastBarTex:SetTexture(nil)
 end
 
 local function SetupRegionsWrapper(Virtual)
@@ -694,8 +691,8 @@ end
 local function SetupCastBarTex(Virtual)
 	if Virtual.RBP_castBarTex then return end
 	local dbp = RBP.dbp
-	Virtual.RBP_castBarTex = Virtual.RBP_castBar:CreateTexture(nil, "BORDER")
-	Virtual.RBP_castBarTex:SetAllPoints(Virtual.RBP_ogCastBarTex)
+	Virtual.RBP_castBarTex = Virtual.RBP_ogCastBarTex
+	Virtual.RBP_castBarTex:SetDrawLayer("BORDER")
 	Virtual.RBP_castBarTex:SetTexture(RBP.LSM:Fetch("statusbar", dbp.castBar_Tex))
 	Virtual.RBP_castBarTex:SetVertexColor(unpack(dbp.castBar_color))
 end
@@ -920,7 +917,7 @@ local function HookCastBarScripts(Virtual)
 		maxCastVal = max and max > 0 and max or nil
 		if Virtual.RBP_healthBarIsShown and maxCastVal then
 			Virtual.RBP_castBarIsShown = true
-			local unit = Virtual.namePlateUnitToken or Virtual.RBP_unitToken or (Virtual.RBP_isTarget and "target")
+			local unit = Virtual.namePlateUnitToken or Virtual.RBP_unitToken or (Virtual.RBP_isTarget and "target") or (Virtual.RBP_isHighlighted and "mouseover")
 			UpdateCastTextString(Virtual, unit)
 			UpdateCastBarRegionsVisibility(Virtual)
 			UpdateCastBarRegionsAnchor(Virtual)
@@ -1139,8 +1136,13 @@ local function HookCastBarScripts(Virtual)
 						local _, _, _, _, y = self:GetPoint(1)
 						if math_abs(y - expectedY) > 0.01 then
 							UpdateCastBarRegionsAnchor(Virtual)
+							UpdateCastBarSkin(Virtual)
 						end
 					end
+				end
+				if val >= max and Virtual.RBP_channelingFlag == 0 then
+					local _, color = GetCastBarSkin(Virtual)
+					castBarTex:SetVertexColor(unpack(color))
 				end
 			end
 		end
@@ -1541,10 +1543,20 @@ end
 
 local function SetVirtualScale(Virtual)
 	local scale = Virtual.RBP_localScale or RBP.dbp.globalScale
-	if not Virtual.RBP_dynamicScale or Virtual.RBP_isTarget then
+	if Virtual.RBP_dynamicScale and not Virtual.RBP_isTarget then
+		scale = scale * Virtual.RBP_dynamicScale
+	end
+	if Virtual.RBP_appliedScale ~= scale then
+		Virtual.RBP_appliedScale = scale
 		SetScale(Virtual, scale)
-	else
-		SetScale(Virtual, scale * Virtual.RBP_dynamicScale)
+	end
+end
+
+local function SetVirtualAlpha(Virtual)
+	local alpha = (Virtual.RBP_targetAlpha or 1) * (Virtual.RBP_virtualAlpha or 1)
+	if Virtual.RBP_appliedAlpha ~= alpha then
+		Virtual.RBP_appliedAlpha = alpha
+		SetAlpha(Virtual, alpha)
 	end
 end
 
@@ -1741,6 +1753,8 @@ do
 	end
 end
 
+local UpdatePlateDepth
+
 local function DelayedUpdate(Virtual, fromOnShow)
 	local Plate = Virtual.RealPlate
 	local dbp = RBP.dbp
@@ -1790,11 +1804,38 @@ local function DelayedUpdate(Virtual, fromOnShow)
 		end				
 	end
 	UpdateLocalScale(Virtual)
+	if RBP.hasTarget and not Virtual.RBP_isTarget and Virtual.RBP_nonTargetAlpha then
+		Virtual.RBP_targetAlpha = Virtual.RBP_nonTargetAlpha
+	else
+		Virtual.RBP_targetAlpha = 1
+	end
+	if fromOnShow or not wasTarget ~= not Virtual.RBP_isTarget then
+		UpdatePlateDepth(Virtual)
+	end
 	SetVirtualScale(Virtual)
+	SetVirtualAlpha(Virtual)
 	if hasModernStacking and Plate.SetStackingEnabled then
 		Plate:SetStackingEnabled(Virtual.RBP_healthBarIsShown == true and not Virtual.RBP_isBarlessPlate and Virtual.RBP_virtualAlpha ~= 0)
 	end
 	Virtual.RBP_firstProcessing = nil
+end
+
+local function ResolveMouseoverHighlight(Virtual, mouseoverName)
+	if Virtual.RBP_healthBarHighlight:IsShown() then
+		if Virtual.RBP_nameString ~= mouseoverName then
+			Virtual.RBP_healthBarHighlight:Hide()
+		elseif not Virtual.RBP_isHighlighted then
+			Virtual.RBP_nameText:SetTextColor(1, 1, 0)
+			Virtual.RBP_isHighlighted = true
+			if Virtual.RBP_castBarIsShown and not Virtual.RBP_castText:GetText() then
+				UpdateCastTextString(Virtual, "mouseover")
+				UpdateCastBarSkin(Virtual)
+			end
+		end
+	elseif Virtual.RBP_isHighlighted then
+		Virtual.RBP_nameText:SetTextColor(Virtual.RBP_nameColorR, Virtual.RBP_nameColorG, Virtual.RBP_nameColorB)
+		Virtual.RBP_isHighlighted = false
+	end
 end
 
 local function SetupDelayedUpdater(Virtual)
@@ -1804,6 +1845,9 @@ local function SetupDelayedUpdater(Virtual)
 	Virtual.RBP_delayedUpdater:SetScript("OnUpdate", function(self)
 		self:Hide()
 		DelayedUpdate(Virtual, true)
+		if Virtual.RBP_isShown then
+			ResolveMouseoverHighlight(Virtual, UnitName("mouseover"))
+		end
 		if RBP.hasComboPoints and RBP.dbp.comboPoints_enable then
 			CheckPlateComboPoints(Virtual)
 		end
@@ -1847,15 +1891,6 @@ local function UpdatePlateNonTargetAlpha(Virtual)
 		end
 	else
 		Virtual.RBP_nonTargetAlpha = nil
-	end
-end
-
-local function UpdateNonTargetAlpha()
-	for Plate, Virtual in pairs(PlatesVisible) do
-		local alpha = Virtual.RBP_nonTargetAlpha
-		if alpha and Virtual.RBP_virtualAlpha ~= 0 and GetAlpha(Plate) ~= 1 then
-			SetAlpha(Plate, alpha)
-		end
 	end
 end
 
@@ -2058,8 +2093,11 @@ local function UpdateClassColor(Virtual)
 	else
 		Virtual.RBP_nameColorR, Virtual.RBP_nameColorG, Virtual.RBP_nameColorB = unpack(dbp.nameText_color)
 	end
-	Virtual.RBP_nameText:SetTextColor(Virtual.RBP_nameColorR, Virtual.RBP_nameColorG, Virtual.RBP_nameColorB)
-	Virtual.RBP_nameTextIsYellow = false
+	if Virtual.RBP_isHighlighted then
+		Virtual.RBP_nameText:SetTextColor(1, 1, 0)
+	else
+		Virtual.RBP_nameText:SetTextColor(Virtual.RBP_nameColorR, Virtual.RBP_nameColorG, Virtual.RBP_nameColorB)
+	end
 end
 
 local function GetAggroStatus(threatGlow)
@@ -2594,14 +2632,12 @@ local function ResetRefinedPlate(Virtual)
 	local Plate = Virtual.RealPlate
 	Virtual:Hide()
 	Virtual.RBP_localScale = RBP.dbp.globalScale
-	SetScale(Virtual, Virtual.RBP_localScale)
 	Virtual.RBP_levelIdx = nil
 	Virtual.RBP_dynamicScale = nil
 	Virtual.RBP_regionsAlpha = nil
 	Virtual.RBP_virtualAlpha = nil
 	Virtual.RBP_pbAlpha = nil
 	Virtual.RBP_nonTargetAlpha = nil
-	SetAlpha(Virtual, 1)
     Virtual.RBP_regionsWrapper:SetAlpha(1)
     if Virtual.PB_parentFrame then
         Virtual.PB_parentFrame:SetAlpha(1)
@@ -2611,7 +2647,7 @@ local function ResetRefinedPlate(Virtual)
 	Virtual.RBP_ArenaIDText:Hide()
 	Virtual.RBP_isShown = nil
 	Virtual.RBP_healthBarIsShown = nil
-	Virtual.RBP_nameTextIsYellow = nil
+	Virtual.RBP_isHighlighted = nil
 	Virtual.RBP_healthBarTexCrop = nil
 	Virtual.RBP_healthBarTex:SetTexCoord(0, 1, 0, 1)
 	if Virtual.RBP_targetHighlight then
@@ -2661,8 +2697,7 @@ do
 	--- Update all visible nameplates
 	local depthScaling, depthFading, modifyPerspective, fadePlateBuffs, fadeNPCs, depthPivot
 	local minScaleFactor, depthFadeStart, depthFadeRange, depthScaleEnd, depthFadeEnd, depthHideEnd
-	local dynamicScale, alpha, virtualAlpha, regionsAlpha, pbAlpha
-	function PlatesUpdate(dbp)
+	local function LoadDepthSettings(dbp)
 		depthScaling = dbp.depthScaling
 		depthFading = dbp.depthFading
 		modifyPerspective = depthScaling or depthFading
@@ -2677,126 +2712,128 @@ do
 			depthFadeEnd = depthFadeStart + depthFadeRange
 			depthHideEnd = depthFadeEnd + depthFadeRange
 		end
+	end
+	-------------------- Depth perception based on camera distance --------------------
+	local function ApplyDepthPerception(Plate, Virtual, Depth)
+		local dynamicScale, alpha, virtualAlpha, regionsAlpha, pbAlpha
+		if Virtual.RBP_isTarget then
+			if depthFading then
+				if Virtual.RBP_regionsAlpha ~= 1 then
+					Virtual.RBP_regionsAlpha = 1
+					Virtual.RBP_regionsWrapper:SetAlpha(1)
+				end
+				if Virtual.RBP_virtualAlpha ~= 1 then
+					local wasHidden = Virtual.RBP_virtualAlpha == 0
+					if wasHidden and hasModernStacking then
+						Plate:SetStackingEnabled(Virtual.RBP_healthBarIsShown == true and not Virtual.RBP_isBarlessPlate)
+					end
+					Virtual.RBP_virtualAlpha = 1
+					SetVirtualAlpha(Virtual)
+					if wasHidden and not RBP.inCombat then
+						UpdateClickboxOutOfCombat(Virtual)
+					end
+				end
+				if fadePlateBuffs and Virtual.PB_parentFrame and Virtual.RBP_pbAlpha ~= 1 then
+					Virtual.RBP_pbAlpha = 1
+					Virtual.PB_parentFrame:SetAlpha(1)
+					Virtual.PB_stopIconUpdate = nil
+				end
+			end
+			if depthScaling and Virtual.RBP_dynamicScale ~= 1 then
+				Virtual.RBP_dynamicScale = 1
+				SetVirtualScale(Virtual)
+				if not RBP.inCombat then
+					UpdateClickboxOutOfCombat(Virtual)
+				end
+			end
+		else
+			virtualAlpha = 1
+			if depthFading then
+				if Depth <= depthFadeStart then
+					regionsAlpha, pbAlpha = 1, 1
+				elseif Depth <= depthFadeEnd then
+					regionsAlpha = math_floor((depthFadeEnd - Depth) / depthFadeRange * 20 + 0.5) / 20
+					pbAlpha = 1
+				else
+					alpha = math_floor((depthHideEnd - Depth) / depthFadeRange * 20 + 0.5) / 20
+					if alpha < 0 then alpha = 0 end
+					regionsAlpha = 0
+					if Virtual.RBP_classKey or not fadeNPCs then
+						virtualAlpha = 1
+					else
+						virtualAlpha = alpha
+					end
+					pbAlpha = alpha
+				end
+				if Virtual.RBP_regionsAlpha ~= regionsAlpha then
+					Virtual.RBP_regionsAlpha = regionsAlpha
+					Virtual.RBP_regionsWrapper:SetAlpha(regionsAlpha)
+				end
+				if Virtual.RBP_virtualAlpha ~= virtualAlpha then
+					local crossesZero = virtualAlpha == 0 or Virtual.RBP_virtualAlpha == 0
+					if crossesZero and hasModernStacking then
+						Plate:SetStackingEnabled(Virtual.RBP_healthBarIsShown == true and not Virtual.RBP_isBarlessPlate and virtualAlpha ~= 0)
+					end
+					Virtual.RBP_virtualAlpha = virtualAlpha
+					SetVirtualAlpha(Virtual)
+					if crossesZero and not RBP.inCombat then
+						UpdateClickboxOutOfCombat(Virtual)
+					end
+				end
+				if fadePlateBuffs and Virtual.PB_parentFrame and Virtual.RBP_pbAlpha ~= pbAlpha then
+					Virtual.RBP_pbAlpha = pbAlpha
+					Virtual.PB_parentFrame:SetAlpha(pbAlpha)
+					Virtual.PB_stopIconUpdate = pbAlpha == 0 or nil
+				end
+			end
+			if depthScaling then
+				if virtualAlpha == 0 then
+					if Virtual.RBP_dynamicScale ~= minScaleFactor then
+						Virtual.RBP_dynamicScale = minScaleFactor
+						SetVirtualScale(Virtual)
+					end
+				else
+					if Depth <= depthPivot then
+						dynamicScale = 1
+					elseif Depth >= depthScaleEnd then
+						dynamicScale = minScaleFactor
+					else
+						dynamicScale = math_floor(depthPivot / Depth * 100 + 0.5) / 100
+					end
+					if Virtual.RBP_dynamicScale ~= dynamicScale then
+						Virtual.RBP_dynamicScale = dynamicScale
+						SetVirtualScale(Virtual)
+						if not RBP.inCombat then
+							UpdateClickboxOutOfCombat(Virtual)
+						end
+					end
+				end
+			end
+		end
+	end
+	function UpdatePlateDepth(Virtual)
+		if not Virtual.RBP_isShown then return end
+		LoadDepthSettings(RBP.dbp)
+		if not modifyPerspective then return end
+		local Plate = Virtual.RealPlate
+		local Depth = Plate.RBP_probe:GetEffectiveDepth()
+		if Depth > 0 then
+			ApplyDepthPerception(Plate, Virtual, Depth)
+		end
+	end
+	function PlatesUpdate(dbp)
+		LoadDepthSettings(dbp)
 		local mouseoverName = UnitName("mouseover")
 		local Depth
 		for Plate, Virtual in pairs(PlatesVisible) do
 			if Virtual.RBP_isShown then
-				Depth = Virtual:GetEffectiveDepth()
+				Depth = Plate.RBP_probe:GetEffectiveDepth()
 				if Depth > 0 then
-					----------------------- Improved mouseover highlight -----------------------
-					if Virtual.RBP_healthBarHighlight:IsShown() then
-						if Virtual.RBP_nameString ~= mouseoverName then
-							Virtual.RBP_healthBarHighlight:Hide()
-						elseif not Virtual.RBP_nameTextIsYellow then
-							Virtual.RBP_nameText:SetTextColor(1, 1, 0)
-							Virtual.RBP_nameTextIsYellow  = true
-							if Virtual.RBP_castBarIsShown and not Virtual.RBP_castText:GetText() then
-								UpdateCastTextString(Virtual, "mouseover")
-							end
-						end
-					elseif Virtual.RBP_nameTextIsYellow then
-						Virtual.RBP_nameText:SetTextColor(Virtual.RBP_nameColorR, Virtual.RBP_nameColorG, Virtual.RBP_nameColorB)
-						Virtual.RBP_nameTextIsYellow = false
-					end
-					-------------------- Depth perception based on camera distance --------------------
+					ResolveMouseoverHighlight(Virtual, mouseoverName)
 					if modifyPerspective then
-						if Virtual.RBP_isTarget then
-							if depthFading then
-								if Virtual.RBP_regionsAlpha ~= 1 then
-									Virtual.RBP_regionsAlpha = 1
-									Virtual.RBP_regionsWrapper:SetAlpha(1)
-								end
-								if Virtual.RBP_virtualAlpha ~= 1 then
-									local wasHidden = Virtual.RBP_virtualAlpha == 0
-									if wasHidden and hasModernStacking then
-										Plate:SetStackingEnabled(Virtual.RBP_healthBarIsShown == true and not Virtual.RBP_isBarlessPlate)
-									end
-									Virtual.RBP_virtualAlpha = 1
-									SetAlpha(Virtual, 1)
-									if wasHidden and not RBP.inCombat then
-										UpdateClickboxOutOfCombat(Virtual)
-									end
-								end
-								if fadePlateBuffs and Virtual.PB_parentFrame and Virtual.RBP_pbAlpha ~= 1 then
-									Virtual.RBP_pbAlpha = 1
-									Virtual.PB_parentFrame:SetAlpha(1)
-									Virtual.PB_stopIconUpdate = nil
-								end
-							end
-							if depthScaling and Virtual.RBP_dynamicScale ~= 1 then
-								Virtual.RBP_dynamicScale = 1
-								SetVirtualScale(Virtual)
-								if not RBP.inCombat then
-									UpdateClickboxOutOfCombat(Virtual)
-								end
-							end
-						else
-							virtualAlpha = 1
-							if depthFading then
-								if Depth <= depthFadeStart then
-									regionsAlpha, pbAlpha = 1, 1
-								elseif Depth <= depthFadeEnd then
-									regionsAlpha = (depthFadeEnd - Depth) / depthFadeRange
-									pbAlpha = 1
-								else
-									alpha = (depthHideEnd - Depth) / depthFadeRange
-									if alpha < 0 then alpha = 0 end
-									regionsAlpha = 0
-									if Virtual.RBP_classKey or not fadeNPCs then
-										virtualAlpha = 1
-									else
-										virtualAlpha = alpha
-									end
-									pbAlpha = alpha
-								end
-								if Virtual.RBP_regionsAlpha ~= regionsAlpha then
-									Virtual.RBP_regionsAlpha = regionsAlpha
-									Virtual.RBP_regionsWrapper:SetAlpha(regionsAlpha)
-								end
-								if Virtual.RBP_virtualAlpha ~= virtualAlpha then
-									local crossesZero = virtualAlpha == 0 or Virtual.RBP_virtualAlpha == 0
-									if crossesZero and hasModernStacking then
-										Plate:SetStackingEnabled(Virtual.RBP_healthBarIsShown == true and not Virtual.RBP_isBarlessPlate and virtualAlpha ~= 0)
-									end
-									Virtual.RBP_virtualAlpha = virtualAlpha
-									SetAlpha(Virtual, virtualAlpha)
-									if crossesZero and not RBP.inCombat then
-										UpdateClickboxOutOfCombat(Virtual)
-									end
-								end
-								if fadePlateBuffs and Virtual.PB_parentFrame and Virtual.RBP_pbAlpha ~= pbAlpha then
-									Virtual.RBP_pbAlpha = pbAlpha
-									Virtual.PB_parentFrame:SetAlpha(pbAlpha)
-									Virtual.PB_stopIconUpdate = pbAlpha == 0 or nil
-								end
-							end
-							if depthScaling then
-								if virtualAlpha == 0 then
-									if Virtual.RBP_dynamicScale ~= minScaleFactor then
-										Virtual.RBP_dynamicScale = minScaleFactor
-										SetVirtualScale(Virtual)
-									end
-								else
-									if Depth <= depthPivot then
-										dynamicScale = 1
-									elseif Depth >= depthScaleEnd then
-										dynamicScale = minScaleFactor
-									else
-										dynamicScale = depthPivot / Depth
-									end
-									if Virtual.RBP_dynamicScale ~= dynamicScale then
-										Virtual.RBP_dynamicScale = dynamicScale
-										SetVirtualScale(Virtual)
-										if not RBP.inCombat then
-											UpdateClickboxOutOfCombat(Virtual)
-										end
-									end
-								end
-							end
-						end
+						ApplyDepthPerception(Plate, Virtual, Depth)
 					end
-					------- Candidates for frame level sorting (non-AwesomeWotlk) -------
-					if not hasModernEngine and Virtual.RBP_virtualAlpha ~= 0 then
+					if Virtual.RBP_virtualAlpha ~= 0 then
 						SortOrder[#SortOrder + 1] = Virtual
 						Depths[Virtual] = Virtual.RBP_isTarget and -1 or Depth
 					end
@@ -3010,7 +3047,6 @@ local function PlateOnShow(Plate)
 	UpdateRefinedPlate(Virtual)
 	UpdateRefinedPlateDelayed(Virtual)
 	UpdateClickbox(Virtual)
-	NextUpdate = 0
 end
 
 local function PlateOnHide(Plate)
@@ -3033,9 +3069,6 @@ local MainUpdater = CreateFrame("Frame")
 MainUpdater:SetScript("OnUpdate", function(self, elapsed)
 	if not ExistsVisiblePlates then return end
 	local dbp = RBP.dbp
-	if dbp.modNonTargetAlpha and not hasAlphaOverride and RBP.hasTarget then
-		UpdateNonTargetAlpha()
-	end
 	if dbp.stackingEnabled and not hasModernStacking then
 		UpdateStacking(dbp, elapsed)
 	end
@@ -3155,6 +3188,7 @@ function RBP:UpdateAllNonTargetAlpha()
 	for _, Virtual in pairs(PlatesVisible) do
 		UpdatePlateNonTargetAlpha(Virtual)
 	end
+	RBP.GlobalDelayedUpdater:Show()
 end
 
 function RBP:UpdateAllGlows()
@@ -3177,13 +3211,13 @@ end
 
 function RBP:ResetAllRegionsAlpha()
 	for _, Virtual in pairs(VirtualPlates) do
-		SetAlpha(Virtual, 1)
 		Virtual.RBP_regionsWrapper:SetAlpha(1)
 		Virtual.RBP_regionsAlpha = nil
 		if hasModernStacking and Virtual.RBP_virtualAlpha == 0 then
 			Virtual.RealPlate:SetStackingEnabled(Virtual.RBP_healthBarIsShown == true and not Virtual.RBP_isBarlessPlate)
 		end
 		Virtual.RBP_virtualAlpha = nil
+		SetVirtualAlpha(Virtual)
 	end
 end
 
