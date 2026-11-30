@@ -154,11 +154,11 @@ local Styles = {
 		targetGlowBorderGradient = ASSETS .. "PlateRegions\\Clean-HealthBar-TargetGlow_Border_Gradient",
 		mouseoverGlowHighlight = ASSETS .. "PlateRegions\\Clean-HealthBar-MouseoverGlow_Highlight",
 		mouseoverGlowBoth = ASSETS .. "PlateRegions\\Clean-HealthBar-MouseoverGlow_Both",
-		castBorder = ASSETS .. "PlateRegions\\Clean-CastBar-Border",
-		shieldBorder = ASSETS .. "PlateRegions\\Clean-CastBar-ShieldBorder",
+		castBorder = ASSETS .. "PlateRegions\\Clean-CastBar-Border_Compact",
+		shieldBorder = ASSETS .. "PlateRegions\\Clean-CastBar-ShieldBorder_Compact",
 		shieldX = 0, shieldY = 0, shieldWf = 1, shieldHf = 1, shieldCoord = {1, 0, 0, 1},
-		castGlow = ASSETS .. "PlateRegions\\Clean-CastBar-Glow",
-		shieldGlow = ASSETS .. "PlateRegions\\Clean-CastBar-Glow",
+		castGlow = ASSETS .. "PlateRegions\\Clean-CastBar-Glow_Compact",
+		shieldGlow = ASSETS .. "PlateRegions\\Clean-CastBar-Glow_Compact",
 		castGlowWf = 2, castGlowHf = 2, castGlowX = 0, castGlowY = 0,
 		castBarW = 92, castBarH = 10,
 		castBoxX = 0, castBoxY = -12, castBoxWf = 1, castBoxHf = 1,
@@ -231,6 +231,26 @@ Styles.Modern.layouts = {
 		shield = {barX = -3.5, barY = 1, iconX = 12, iconY = 6, iconSize = 11.2},
 	}, {__index = Styles.Modern}),
 }
+Styles.Clean.layouts = {
+	IconLeft = setmetatable({
+		castBorder = ASSETS .. "PlateRegions\\Clean-CastBar-Border_IconLeft",
+		shieldBorder = ASSETS .. "PlateRegions\\Clean-CastBar-ShieldBorder_IconLeft",
+		castGlow = ASSETS .. "PlateRegions\\Clean-CastBar-Glow_IconLeft",
+		shieldGlow = ASSETS .. "PlateRegions\\Clean-CastBar-Glow_IconLeft",
+		castBarW = 103, castBoxX = -18, castTextX = -0.076,
+		normal = {barX = -3, barY = 3, iconX = 11, iconY = 14, iconSize = 16},
+		shield = {barX = -3, barY = 3, iconX = 11, iconY = 14, iconSize = 16},
+	}, {__index = Styles.Clean}),
+	IconRight = setmetatable({
+		castBorder = ASSETS .. "PlateRegions\\Clean-CastBar-Border_IconRight",
+		shieldBorder = ASSETS .. "PlateRegions\\Clean-CastBar-ShieldBorder_IconRight",
+		castGlow = ASSETS .. "PlateRegions\\Clean-CastBar-Glow_IconRight",
+		shieldGlow = ASSETS .. "PlateRegions\\Clean-CastBar-Glow_IconRight",
+		castBarW = 103, castBoxX = 1, castTextX = -0.076,
+		normal = {barX = -22, barY = 3, iconX = 117, iconY = 14, iconSize = 16},
+		shield = {barX = -22, barY = 3, iconX = 117, iconY = 14, iconSize = 16},
+	}, {__index = Styles.Clean}),
+}
 
 local FixedAnchors = {
 	boss = {
@@ -256,7 +276,8 @@ function RBP:UpdateStyleCache()
 	local castKey = dbp.castBar_style ~= "Same" and Styles[dbp.castBar_style] and dbp.castBar_style or healthKey
 	self.healthStyle = Styles[healthKey]
 	local castStyle = Styles[castKey]
-	self.castStyle = castStyle.layouts and castStyle.layouts[dbp.castBar_layout] or castStyle
+	local layout = castKey == "Clean" and dbp.castBar_layoutClean or dbp.castBar_layout
+	self.castStyle = castStyle.layouts and castStyle.layouts[layout] or castStyle
 	self.castStyleKey = castKey
 end
 RBP:UpdateStyleCache()
@@ -689,9 +710,7 @@ local function SetupShieldCastBarBorder(Virtual)
 end
 
 local function SetupCastBarTex(Virtual)
-	if Virtual.RBP_castBarTex then return end
 	local dbp = RBP.dbp
-	Virtual.RBP_castBarTex = Virtual.RBP_ogCastBarTex
 	Virtual.RBP_castBarTex:SetDrawLayer("BORDER")
 	Virtual.RBP_castBarTex:SetTexture(RBP.LSM:Fetch("statusbar", dbp.castBar_Tex))
 	Virtual.RBP_castBarTex:SetVertexColor(unpack(dbp.castBar_color))
@@ -831,7 +850,7 @@ local function SetupCastSpark(Virtual)
 	Virtual.RBP_castSpark = Virtual.RBP_castBar:CreateTexture(nil, "ARTWORK")
 	Virtual.RBP_castSpark:SetTexture("Interface\\CastingBar\\UI-CastingBar-Spark")
 	Virtual.RBP_castSpark:SetBlendMode("ADD")
-	Virtual.RBP_castSpark:SetPoint("CENTER", Virtual.RBP_ogCastBarTex, "RIGHT")
+	Virtual.RBP_castSpark:SetPoint("CENTER", Virtual.RBP_castBarTex, "RIGHT")
 	Virtual.RBP_castSpark:SetSize(10, 22)
 	Virtual.RBP_castSpark:Hide()
 end
@@ -1898,7 +1917,7 @@ local function SetupRefinedPlate(Virtual)
 	Virtual.RBP_threatGlow, Virtual.RBP_ogHealthBarBorder, Virtual.RBP_ogCastBarBorder, Virtual.RBP_ogShieldCastBarBorder, Virtual.RBP_spellIcon, Virtual.RBP_healthBarHighlight, Virtual.RBP_ogNameText, Virtual.RBP_levelText, Virtual.RBP_bossIcon, Virtual.RBP_raidTargetIcon, Virtual.RBP_eliteIcon = Virtual:GetRegions()
 	Virtual.RBP_healthBar, Virtual.RBP_castBar = Virtual:GetChildren()
 	Virtual.RBP_ogHealthBarTex = Virtual.RBP_healthBar:GetRegions()
-	Virtual.RBP_ogCastBarTex = Virtual.RBP_castBar:GetRegions()
+	Virtual.RBP_castBarTex = Virtual.RBP_castBar:GetRegions()
 	Virtual.RBP_healthBar.VirtualPlate = Virtual
 	Virtual.RBP_firstProcessing = true
 	InitBarTextures(Virtual)
@@ -2816,7 +2835,7 @@ do
 		LoadDepthSettings(RBP.dbp)
 		if not modifyPerspective then return end
 		local Plate = Virtual.RealPlate
-		local Depth = Plate.RBP_probe:GetEffectiveDepth()
+		local Depth = Plate.RBP_depthProbe:GetEffectiveDepth()
 		if Depth > 0 then
 			ApplyDepthPerception(Plate, Virtual, Depth)
 		end
@@ -2827,7 +2846,7 @@ do
 		local Depth
 		for Plate, Virtual in pairs(PlatesVisible) do
 			if Virtual.RBP_isShown then
-				Depth = Plate.RBP_probe:GetEffectiveDepth()
+				Depth = Plate.RBP_depthProbe:GetEffectiveDepth()
 				if Depth > 0 then
 					ResolveMouseoverHighlight(Virtual, mouseoverName)
 					if modifyPerspective then
@@ -3058,6 +3077,7 @@ local function PlateOnHide(Plate)
 	if RBP.hasComboPoints and RBP.dbp.comboPoints_enable then
 		ClearComboPlate(Virtual)
 	end
+	Virtual.RBP_healthBarHighlight:Hide()
 	Plate.namePlateUnitToken = nil
 	Virtual.namePlateUnitToken = nil
 	if RBP.inCombat and RBP.dbp.clickboxCombatResize then

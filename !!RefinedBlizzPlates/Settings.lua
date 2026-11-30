@@ -166,6 +166,7 @@ RBP.dbp.losingAggroColor = {0.7, 0.2, 0.4}
 -- CastBar
 RBP.dbp.castBar_style = "Same"
 RBP.dbp.castBar_layout = "Wide"
+RBP.dbp.castBar_layoutClean = "Compact"
 RBP.dbp.castBar_offsetX = 0
 RBP.dbp.castBar_offsetY = 0
 RBP.dbp.castBar_Tex = "KhalBar"
@@ -2085,15 +2086,32 @@ RBP.MainOptionTable = {
 						["IconOutside"] = L["Icon Outside"],
 					},
 					sorting = {"Compact", "Wide", "IconOutside"},
-					disabled = function() return not RBP.castStyle.layouts end,
+					hidden = function() return RBP.castStyleKey == "Clean" or not RBP.castStyle.layouts end,
 					set = function(info, val)
 						RBP.dbp[info[#info]] = val
 						RBP:ApplyStyle()
 					end,
 				},
-				lineBreak3 = {order = 6, type = "description", name = ""},
+				castBar_layoutClean = {
+					order = 6,
+					type = "select",
+					name = L["Layout"],
+					desc = L["Changes the cast bar's width layout."],
+					values = {
+						["Compact"] = L["Compact"],
+						["IconLeft"] = L["Icon Left"],
+						["IconRight"] = L["Icon Right"],
+					},
+					sorting = {"Compact", "IconLeft", "IconRight"},
+					hidden = function() return RBP.castStyleKey ~= "Clean" end,
+					set = function(info, val)
+						RBP.dbp[info[#info]] = val
+						RBP:ApplyStyle()
+					end,
+				},
+				lineBreak3 = {order = 7, type = "description", name = ""},
 				castBar_offsetX = {
-					order = 7,
+					order = 8,
 					type = "range",
 					name = L["Offset X"],
 					min = -50,
@@ -2105,7 +2123,7 @@ RBP.MainOptionTable = {
 					end,
 				},
 				castBar_offsetY = {
-					order = 8,
+					order = 9,
 					type = "range",
 					name = L["Offset Y"],
 					min = -50,
@@ -2116,16 +2134,16 @@ RBP.MainOptionTable = {
 						RBP:UpdateAllShownPlates()
 					end,
 				},
-				lineBreak4 = {order = 9, type = "description", name = ""},
+				lineBreak4 = {order = 10, type = "description", name = ""},
 				castBar_Tex = {
-					order = 10,
+					order = 11,
 					type = "select",
 					name = L["Casting Texture"],
 					dialogControl = "LSM30_Statusbar",
 					values = AceGUIWidgetLSMlists.statusbar,
 				},
 				castBar_color = {
-					order = 11,
+					order = 12,
 					type = "color",
 					name = L["Casting Color"],
 					get = function(info)
@@ -2138,7 +2156,7 @@ RBP.MainOptionTable = {
 					end,
 				},
 				castBar_borderColor = {
-					order = 12,
+					order = 13,
 					type = "color",
 					name = L["Casting Border Color"],
 					disabled = function() return RBP.castStyleKey == "Clean" end,
@@ -2151,16 +2169,16 @@ RBP.MainOptionTable = {
 						RBP:UpdateAllCastBars()
 					end,
 				},
-				lineBreak5 = {order = 13, type = "description", name = ""},
+				lineBreak5 = {order = 14, type = "description", name = ""},
 				castBar_channelingTex = {
-					order = 14,
+					order = 15,
 					type = "select",
 					name = L["Channeling Texture"],
 					dialogControl = "LSM30_Statusbar",
 					values = AceGUIWidgetLSMlists.statusbar,
 				},
 				castBar_channelingColor = {
-					order = 15,
+					order = 16,
 					type = "color",
 					name = L["Channeling Color"],
 					get = function(info)
@@ -2173,7 +2191,7 @@ RBP.MainOptionTable = {
 					end,
 				},
 				castBar_channelingBorderColor = {
-					order = 16,
+					order = 17,
 					type = "color",
 					name = L["Channeling Border Color"],
 					disabled = function() return RBP.castStyleKey == "Clean" end,
@@ -2186,16 +2204,16 @@ RBP.MainOptionTable = {
 						RBP:UpdateAllCastBars()
 					end,
 				},
-				lineBreak6 = {order = 17, type = "description", name = ""},
+				lineBreak6 = {order = 18, type = "description", name = ""},
 				castBar_protectedTex = {
-					order = 18,
+					order = 19,
 					type = "select",
 					name = L["Protected Texture"],
 					dialogControl = "LSM30_Statusbar",
 					values = AceGUIWidgetLSMlists.statusbar,
 				},
 				castBar_protectedColor = {
-					order = 19,
+					order = 20,
 					type = "color",
 					name = L["Protected Color"],
 					get = function(info)
@@ -2208,7 +2226,7 @@ RBP.MainOptionTable = {
 					end,
 				},
 				castBar_protectedBorderColor = {
-					order = 20,
+					order = 21,
 					type = "color",
 					name = L["Protected Border Color"],
 					disabled = function() return RBP.castStyleKey == "Clean" end,
@@ -2221,35 +2239,35 @@ RBP.MainOptionTable = {
 						RBP:UpdateAllCastBars()
 					end,
 				},
-				lineBreak7 = {order = 21, type = "description", name = ""},
+				lineBreak7 = {order = 22, type = "description", name = ""},
 				castBar_progressiveTexCrop = {
-					order = 22,
+					order = 23,
 					type = "toggle",
 					name = L["Progressive Cropping"],
 					desc = L["Reveals the cast bar texture progressively as the cast advances, instead of stretching it."],
 				},
 				castBar_showSpark = {
-					order = 23,
+					order = 24,
 					type = "toggle",
 					name = L["Show Spark"],
 					desc = L["Shows a spark that follows the current cast progress."],
 				},
-				lineBreak8 = {order = 24, type = "description", name = ""},
+				lineBreak8 = {order = 25, type = "description", name = ""},
 				castBar_bgHeader = {
-					order = 25,
+					order = 26,
 					type = "header",
 					name = L["Background"],
 				},
-				lineBreak9 = {order = 26, type = "description", name = ""},
+				lineBreak9 = {order = 27, type = "description", name = ""},
 				castBar_bgTex = {
-					order = 27,
+					order = 28,
 					type = "select",
 					name = L["Texture"],
 					dialogControl = "LSM30_Statusbar",
 					values = AceGUIWidgetLSMlists.statusbar,
 				},
 				castBar_bgAlpha = {
-					order = 28,
+					order = 29,
 					type = "range",
 					name = L["Opacity"],
 					min = 0,
@@ -2258,7 +2276,7 @@ RBP.MainOptionTable = {
 					isPercent = true,
 				},
 				castBar_bgColor = {
-					order = 29,
+					order = 30,
 					type = "color",
 					name = L["Color"],
 					get = function(info)
@@ -2270,21 +2288,21 @@ RBP.MainOptionTable = {
 						RBP:UpdateAllCastBars()
 					end,
 				},
-				lineBreak10 = {order = 30, type = "description", name = ""},
+				lineBreak10 = {order = 31, type = "description", name = ""},
 				castBar_fadingHeader = {
-					order = 31,
+					order = 32,
 					type = "header",
 					name = L["Fading"],
 				},
-				lineBreak11 = {order = 32, type = "description", name = ""},
+				lineBreak11 = {order = 33, type = "description", name = ""},
 				castBar_forcedFading = {
-					order = 33,
+					order = 34,
 					type = "toggle",
 					name = L["Enable"],
 					desc = L["Forces ended casts to fade out smoothly instead of disappearing instantly."],
 				},
 				castBar_completionTol = {
-					order = 34,
+					order = 35,
 					type = "range",
 					name = L["Completion Tolerance"],
 					desc = L["Tolerance for detecting completed casts, which may vary with server latency. Increase it if completed casts are shown as Failed; decrease it if failed casts are shown as completed."],
@@ -2293,9 +2311,9 @@ RBP.MainOptionTable = {
 					step = 0.01,
 					disabled = function() return not RBP.dbp.castBar_forcedFading end,
 				},
-				lineBreak12 = {order = 35, type = "description", name = ""},
+				lineBreak12 = {order = 36, type = "description", name = ""},
 				castBar_completedTex = {
-					order = 36,
+					order = 37,
 					type = "select",
 					name = L["Casting Completed Texture"],
 					dialogControl = "LSM30_Statusbar",
@@ -2303,7 +2321,7 @@ RBP.MainOptionTable = {
 					disabled = function() return not RBP.dbp.castBar_forcedFading end,
 				},
 				castBar_completedColor = {
-					order = 37,
+					order = 38,
 					type = "color",
 					name = L["Casting Completed Color"],
 					get = function(info)
@@ -2315,9 +2333,9 @@ RBP.MainOptionTable = {
 					end,
 					disabled = function() return not RBP.dbp.castBar_forcedFading end,
 				},
-				lineBreak13 = {order = 38, type = "description", name = ""},
+				lineBreak13 = {order = 39, type = "description", name = ""},
 				castBar_failedTex = {
-					order = 39,
+					order = 40,
 					type = "select",
 					name = L["Casting Failed Texture"],
 					dialogControl = "LSM30_Statusbar",
@@ -2325,7 +2343,7 @@ RBP.MainOptionTable = {
 					disabled = function() return not RBP.dbp.castBar_forcedFading end,
 				},
 				castBar_failedColor = {
-					order = 40,
+					order = 41,
 					type = "color",
 					name = L["Casting Failed Color"],
 					get = function(info)
@@ -2337,15 +2355,15 @@ RBP.MainOptionTable = {
 					end,
 					disabled = function() return not RBP.dbp.castBar_forcedFading end,
 				},
-				lineBreak14 = {order = 41, type = "description", name = ""},
+				lineBreak14 = {order = 42, type = "description", name = ""},
 				castText_header = {
-					order = 42,
+					order = 43,
 					type = "header",
 					name = L["Cast Text"],
 				},
-				lineBreak15 = {order = 43, type = "description", name = ""},
+				lineBreak15 = {order = 44, type = "description", name = ""},
 				castText_font = {
-					order = 44,
+					order = 45,
 					type = "select",
 					name = L["Text Font"],
 					values = RBP.LSM:HashTable("font"),
@@ -2353,7 +2371,7 @@ RBP.MainOptionTable = {
 					disabled = function() return RBP.dbp.castText_hide end,
 				},
 				castText_size = {
-					order = 45,
+					order = 46,
 					type = "range",
 					name = L["Font Size"],
 					min = 5,
@@ -2362,7 +2380,7 @@ RBP.MainOptionTable = {
 					disabled = function() return RBP.dbp.castText_hide end,
 				},
 				castText_outline = {
-					order = 46,
+					order = 47,
 					type = "select", 
 					name = L["Outline"],
 					values = {
@@ -2376,7 +2394,7 @@ RBP.MainOptionTable = {
 					disabled = function() return RBP.dbp.castText_hide end,
 				},
 				castText_anchor = {
-					order = 47,
+					order = 48,
 					type = "select", 
 					name = L["Anchor"],
 					values = {
@@ -2393,7 +2411,7 @@ RBP.MainOptionTable = {
 					disabled = function() return RBP.dbp.castText_hide end,
 				},
 				castText_offsetX = {
-					order = 48,
+					order = 49,
 					type = "range",
 					name = L["Offset X"],
 					min = -50,
@@ -2402,7 +2420,7 @@ RBP.MainOptionTable = {
 					disabled = function() return RBP.dbp.castText_hide end,
 				},
 				castText_offsetY = {
-					order = 49,
+					order = 50,
 					type = "range",
 					name = L["Offset Y"],
 					min = -50,
@@ -2411,7 +2429,7 @@ RBP.MainOptionTable = {
 					disabled = function() return RBP.dbp.castText_hide end,
 				},
 				castText_width = {
-					order = 50,
+					order = 51,
 					type = "range",
 					name = L["Width"],
 					min = 50,
@@ -2420,7 +2438,7 @@ RBP.MainOptionTable = {
 					disabled = function() return RBP.dbp.castText_hide end,
 				},
 				castText_color = {
-					order = 51,
+					order = 52,
 					type = "color",
 					name = L["Text Color"],
 					get = function(info)
@@ -2434,20 +2452,20 @@ RBP.MainOptionTable = {
 					disabled = function() return RBP.dbp.castText_hide end,
 				},
 				castText_hide = {
-					order = 52,
+					order = 53,
 					type = "toggle",
 					name = L["Hide Cast Text"],
 				},
-				lineBreak16 = {order = 53, type = "description", name = ""},
-				lineBreak17 = {order = 54, type = "description",	name = ""},
+				lineBreak16 = {order = 54, type = "description", name = ""},
+				lineBreak17 = {order = 55, type = "description",	name = ""},
 				castTimerText_header = {
-					order = 55,
+					order = 56,
 					type = "header",
 					name = L["Cast Timer Text"],
 				},
-				lineBreak18 = {order = 56, type = "description", name = ""},
+				lineBreak18 = {order = 57, type = "description", name = ""},
 				castTimerText_font = {
-					order = 57,
+					order = 58,
 					type = "select",
 					name = L["Text Font"],
 					values = RBP.LSM:HashTable("font"),
@@ -2455,7 +2473,7 @@ RBP.MainOptionTable = {
 					disabled = function() return RBP.dbp.castTimerText_hide end,
 				},
 				castTimerText_size = {
-					order = 58,
+					order = 59,
 					type = "range",
 					name = L["Font Size"],
 					min = 5,
@@ -2464,7 +2482,7 @@ RBP.MainOptionTable = {
 					disabled = function() return RBP.dbp.castTimerText_hide end,
 				},
 				castTimerText_outline = {
-					order = 59,
+					order = 60,
 					type = "select", 
 					name = L["Outline"],
 					values = {
@@ -2478,7 +2496,7 @@ RBP.MainOptionTable = {
 					disabled = function() return RBP.dbp.castTimerText_hide end,
 				},
 				castTimerText_anchor = {
-					order = 60,
+					order = 61,
 					type = "select", 
 					name = L["Anchor"],
 					values = {
@@ -2495,7 +2513,7 @@ RBP.MainOptionTable = {
 					disabled = function() return RBP.dbp.castTimerText_hide end,
 				},
 				castTimerText_offsetX = {
-					order = 61,
+					order = 62,
 					type = "range",
 					name = L["Offset X"],
 					min = -50,
@@ -2504,7 +2522,7 @@ RBP.MainOptionTable = {
 					disabled = function() return RBP.dbp.castTimerText_hide end,
 				},
 				castTimerText_offsetY = {
-					order = 62,
+					order = 63,
 					type = "range",
 					name = L["Offset Y"],
 					min = -50,
@@ -2513,7 +2531,7 @@ RBP.MainOptionTable = {
 					disabled = function() return RBP.dbp.castTimerText_hide end,
 				},
 				castTimerText_color = {
-					order = 63,
+					order = 64,
 					type = "color",
 					name = L["Text Color"],
 					get = function(info)
@@ -2527,12 +2545,12 @@ RBP.MainOptionTable = {
 					disabled = function() return RBP.dbp.castTimerText_hide end,
 				},
 				castTimerText_hide = {
-					order = 64,
+					order = 65,
 					type = "toggle",
 					name = L["Hide Cast Timer Text"],
 				},
-				lineBreak19 = {order = 65, type = "description", name = ""},
-				lineBreak20 = {order = 66, type = "description", name = ""},
+				lineBreak19 = {order = 66, type = "description", name = ""},
+				lineBreak20 = {order = 67, type = "description", name = ""},
 			},
 		},
 		Icons = {

@@ -82,8 +82,8 @@ local function PlateAdd(Plate)
 	Virtual:SetSize(RBP.NP_WIDTH, RBP.NP_HEIGHT)
 	ReparentChildren(Plate, Plate:GetChildren())
 	ReparentRegions(Plate, Plate:GetRegions())
-	Plate.RBP_probe = CreateFrame("Frame", nil, Plate)
-	Plate.RBP_probe:Hide()
+	Plate.RBP_depthProbe = CreateFrame("Frame", nil, Plate) -- Used to query the plate's depth, which the Virtual no longer inherits
+	Plate.RBP_depthProbe:Hide()
 	Virtual:SetScale(RBP.dbp.globalScale or 1)
 	Virtual:EnableDrawLayer("HIGHLIGHT") -- Allows the highlight to show without enabling mouse events
 
