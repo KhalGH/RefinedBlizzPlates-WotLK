@@ -2884,6 +2884,26 @@ local function RefreshGroupVisuals()
 	end
 end
 
+local function CheckCastBarInterruptibility()
+	for _, Virtual in pairs(PlatesVisible) do
+		if Virtual.RBP_castBarIsShown then
+			local shielded = Virtual.RBP_ogShieldCastBarBorder:IsShown()
+			if shielded ~= Virtual.RBP_ogShieldCastBarBorderIsShown then
+				Virtual.RBP_ogShieldCastBarBorderIsShown = shielded
+				UpdateCastBarVisuals(Virtual)
+			else
+				local expectedY = Virtual.RBP_castBarExpectedY
+				if expectedY then
+					local _, _, _, _, y = Virtual.RBP_castBar:GetPoint(1)
+					if math_abs(y - expectedY) > 0.01 then
+						UpdateCastBarVisuals(Virtual)
+					end
+				end
+			end
+		end
+	end
+end
+
 local NP_COEF_CONST  = 49.5902306216304
 local NP_COEF_LINEAR = 54.5639472689393
 local NP_COEF_QUAD   = 3.18253482362832
@@ -3328,8 +3348,8 @@ RBP.InitPlatesClickboxes = InitPlatesClickboxes
 RBP.ClickboxAttributeUpdater = ClickboxAttributeUpdater
 RBP.UpdateClickboxOutOfCombat = UpdateClickboxOutOfCombat
 RBP.CheckNameplateSize = CheckNameplateSize
-RBP.UpdateCastBarVisuals = UpdateCastBarVisuals
 RBP.RefreshGroupVisuals = RefreshGroupVisuals
+RBP.CheckCastBarInterruptibility = CheckCastBarInterruptibility
 RBP.UpdateRaidIcon = UpdateRaidIcon
 RBP.UpdateComboPoints = UpdateComboPoints
 RBP.PlateOnShow = PlateOnShow

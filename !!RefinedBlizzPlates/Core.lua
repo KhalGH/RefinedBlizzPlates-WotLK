@@ -26,8 +26,8 @@ local InitPlatesClickboxes = RBP.InitPlatesClickboxes
 local ClickboxAttributeUpdater = RBP.ClickboxAttributeUpdater
 local UpdateClickboxOutOfCombat = RBP.UpdateClickboxOutOfCombat
 local CheckNameplateSize = RBP.CheckNameplateSize
-local UpdateCastBarVisuals = RBP.UpdateCastBarVisuals
 local RefreshGroupVisuals = RBP.RefreshGroupVisuals
+local CheckCastBarInterruptibility = RBP.CheckCastBarInterruptibility
 local UpdateRaidIcon = RBP.UpdateRaidIcon
 local UpdateComboPoints = RBP.UpdateComboPoints
 local PlateOnShow = RBP.PlateOnShow
@@ -404,15 +404,7 @@ function EventHandler:RAID_TARGET_UPDATE()
 end
 
 function EventHandler:UNIT_SPELLCAST_INTERRUPTIBLE()
-	for _, Virtual in pairs(PlatesVisible) do
-		if Virtual.RBP_castBarIsShown then
-			local shielded = Virtual.RBP_ogShieldCastBarBorder:IsShown()
-			if shielded ~= Virtual.RBP_ogShieldCastBarBorderIsShown then
-				Virtual.RBP_ogShieldCastBarBorderIsShown = shielded
-				UpdateCastBarVisuals(Virtual)
-			end
-		end
-	end
+	CheckCastBarInterruptibility()
 end
 
 EventHandler.UNIT_SPELLCAST_NOT_INTERRUPTIBLE = EventHandler.UNIT_SPELLCAST_INTERRUPTIBLE
