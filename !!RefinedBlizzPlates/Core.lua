@@ -26,6 +26,7 @@ local InitPlatesClickboxes = RBP.InitPlatesClickboxes
 local ClickboxAttributeUpdater = RBP.ClickboxAttributeUpdater
 local UpdateClickboxOutOfCombat = RBP.UpdateClickboxOutOfCombat
 local CheckNameplateSize = RBP.CheckNameplateSize
+local UpdateCastBarVisuals = RBP.UpdateCastBarVisuals
 local RefreshGroupVisuals = RBP.RefreshGroupVisuals
 local UpdateRaidIcon = RBP.UpdateRaidIcon
 local UpdateComboPoints = RBP.UpdateComboPoints
@@ -263,12 +264,12 @@ function RBP:ShowStyleReworkNotice(force)
 	local global = self.db.global
 	if global.styleReworkNotice and not force then return end
 	global.styleReworkNotice = true
-	local S = self.NP_SCALE
+	local scale = self.NP_SCALE
 	StaticPopupDialogs["RBP_STYLE_REWORK_NOTICE"] = {
 		text = "|cffCCCC88RefinedBlizzPlates|r\n\n"
 			.. L["Nameplate styles were reworked in v1.13.0: every style now shares the same layout, where a |cffffd100Global Offset X|r of 0 centers the health bar and the name is centered on it. Some settings may need adjusting.\n\nThe style (formerly \"Preset\") is now set in |cffffd100Health Bar > Style|r, and |cffffd100Cast Bar > Style|r can use a different one or match the health bar."]
 			.. "\n\n"
-			.. string_format(L["What to do:\n- |cffffd100Blizzard|r was replaced by |cffffd100Classic|r. To move the name back above the health bar, set |cffffd100Text > Name Text > Offset Y|r to %.1f and |cffffd100Offset X|r to %.1f.\n- If you used |cffffd100Blizzard|r or had changed |cffffd100General > Global Offset X|r, subtract %.1f to keep your old position."], (6.934 + self.dbp.nameText_size / 2) * S, 8.576 * S, 8.576 * S),
+			.. string_format(L["What to do:\n- |cffffd100Blizzard|r was replaced by |cffffd100Classic|r. To move the name back above the health bar, set |cffffd100Text > Name Text > Offset Y|r to %.1f and |cffffd100Offset X|r to %.1f.\n- If you used |cffffd100Blizzard|r or had changed |cffffd100General > Global Offset X|r, subtract %.1f to keep your old position."], (6.934 + self.dbp.nameText_size / 2) * scale, 8.576 * scale, 8.576 * scale),
 		button1 = OKAY,
 		timeout = 0,
 		whileDead = 1,
@@ -379,7 +380,7 @@ function EventHandler:PLAYER_LEVEL_UP(event, newLevel)
 end
 
 function EventHandler:ARENA_OPPONENT_UPDATE(event, unitToken, updateReason)
-	if updateReason == "seen" and unitToken:match("^arena(%d+)$") then
+	if updateReason == "seen" and unitToken:match("^arena%d+$") then
 		UpdateArenaInfo()
 	end
 end
@@ -401,6 +402,20 @@ function EventHandler:RAID_TARGET_UPDATE()
 		UpdateRaidIcon(Virtual)
 	end
 end
+
+function EventHandler:UNIT_SPELLCAST_INTERRUPTIBLE()
+	for _, Virtual in pairs(PlatesVisible) do
+		if Virtual.RBP_castBarIsShown then
+			local shielded = Virtual.RBP_ogShieldCastBarBorder:IsShown()
+			if shielded ~= Virtual.RBP_ogShieldCastBarBorderIsShown then
+				Virtual.RBP_ogShieldCastBarBorderIsShown = shielded
+				UpdateCastBarVisuals(Virtual)
+			end
+		end
+	end
+end
+
+EventHandler.UNIT_SPELLCAST_NOT_INTERRUPTIBLE = EventHandler.UNIT_SPELLCAST_INTERRUPTIBLE
 
 function EventHandler:UNIT_COMBO_POINTS(event, unit)
 	if unit == "player" and RBP.dbp.comboPoints_enable then
@@ -450,6 +465,8 @@ EventHandler:RegisterEvent("ARENA_OPPONENT_UPDATE")
 EventHandler:RegisterEvent("ZONE_CHANGED_INDOORS")
 EventHandler:RegisterEvent("UNIT_AURA")
 EventHandler:RegisterEvent("RAID_TARGET_UPDATE")
+EventHandler:RegisterEvent("UNIT_SPELLCAST_INTERRUPTIBLE")
+EventHandler:RegisterEvent("UNIT_SPELLCAST_NOT_INTERRUPTIBLE")
 if RBP.hasComboPoints then
 	EventHandler:RegisterEvent("UNIT_COMBO_POINTS")
 end

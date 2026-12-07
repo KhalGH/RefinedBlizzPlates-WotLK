@@ -65,15 +65,15 @@ local Styles = {
 		mouseoverGlowHighlight = ASSETS .. "PlateRegions\\Refined-HealthBar-MouseoverGlow_Highlight",
 		mouseoverGlowBoth = ASSETS .. "PlateRegions\\Refined-HealthBar-MouseoverGlow_Both",
 		castBorder = ASSETS .. "PlateRegions\\Refined-CastBar-Border_Wide",
-		shieldBorder = ASSETS .. "PlateRegions\\Refined-CastBar-ShieldBorder_Wide",
-		shieldX = 0, shieldY = -11.439, shieldWf = 1, shieldHf = 1, shieldCoord = {0, 1, 0, 1},
+		castShieldBorder = ASSETS .. "PlateRegions\\Refined-CastBar-ShieldBorder_Wide",
+		castShieldX = 0, castShieldY = -11.439, castShieldWf = 1, castShieldHf = 1, castShieldCoord = {0, 1, 0, 1},
 		castGlow = ASSETS .. "PlateRegions\\Refined-CastBar-Glow_Wide",
-		shieldGlow = ASSETS .. "PlateRegions\\Refined-CastBar-ShieldGlow_Wide",
+		castShieldGlow = ASSETS .. "PlateRegions\\Refined-CastBar-ShieldGlow_Wide",
 		castGlowWf = 2, castGlowHf = 2, castGlowX = 0, castGlowY = 0,
 		castBarW = 98, castBarH = 8.99,
 		castBoxX = -6, castBoxY = -14.7, castBoxWf = 1, castBoxHf = 1,
-		normal = {barX = -10.5, barY = 4.5, iconX = 12.5, iconY = 8.5, iconSize = 13.2},
-		shield = {barX = -9.5, barY = 0.5, iconX = 11.5, iconY = 5.06, iconSize = 13.73},
+		castNormal = {barX = -10.5, barY = 4.5, iconX = 12.5, iconY = 8.5, iconSize = 13.2},
+		castShield = {barX = -9.5, barY = 0.5, iconX = 11.5, iconY = 5.06, iconSize = 13.73},
 		castTextX = -7, castTimerX = -2.5, castTextY = 0.82,
 		icons = {
 			raid = {
@@ -110,15 +110,15 @@ local Styles = {
 		mouseoverGlowHighlight = ASSETS .. "PlateRegions\\Refined-HealthBar-MouseoverGlow_Highlight",
 		mouseoverGlowBoth = ASSETS .. "PlateRegions\\Classic-HealthBar-MouseoverGlow_Both",
 		castBorder = ASSETS .. "PlateRegions\\Classic-CastBar-Border",
-		shieldBorder = ASSETS .. "PlateRegions\\Classic-CastBar-ShieldBorder",
-		shieldX = 0, shieldY = -11.439, shieldWf = 1, shieldHf = 1, shieldCoord = {0, 1, 0, 1},
+		castShieldBorder = ASSETS .. "PlateRegions\\Classic-CastBar-ShieldBorder",
+		castShieldX = 0, castShieldY = -11.439, castShieldWf = 1, castShieldHf = 1, castShieldCoord = {0, 1, 0, 1},
 		castGlow = ASSETS .. "PlateRegions\\Classic-CastBar-Glow",
-		shieldGlow = ASSETS .. "PlateRegions\\Classic-CastBar-ShieldGlow",
+		castShieldGlow = ASSETS .. "PlateRegions\\Classic-CastBar-ShieldGlow",
 		castGlowWf = 2, castGlowHf = 2, castGlowX = 0, castGlowY = 0,
 		castBarW = 107, castBarH = 8.99,
 		castBoxX = 0, castBoxY = -14.7, castBoxWf = 1, castBoxHf = 1,
-		normal = {barX = -3.5, barY = 4.5, iconX = 10.5, iconY = 8.5, iconSize = 13.2},
-		shield = {barX = -3.5, barY = 0.5, iconX = 11.5, iconY = 5.06, iconSize = 13.73},
+		castNormal = {barX = -3.5, barY = 4.5, iconX = 10.5, iconY = 8.5, iconSize = 13.2},
+		castShield = {barX = -3.5, barY = 0.5, iconX = 11.5, iconY = 5.06, iconSize = 13.73},
 		castTextX = -7, castTimerX = -2.5, castTextY = 0.57,
 		icons = {
 			raid = {
@@ -155,15 +155,15 @@ local Styles = {
 		mouseoverGlowHighlight = ASSETS .. "PlateRegions\\Clean-HealthBar-MouseoverGlow_Highlight",
 		mouseoverGlowBoth = ASSETS .. "PlateRegions\\Clean-HealthBar-MouseoverGlow_Both",
 		castBorder = ASSETS .. "PlateRegions\\Clean-CastBar-Border_Compact",
-		shieldBorder = ASSETS .. "PlateRegions\\Clean-CastBar-ShieldBorder_Compact",
-		shieldX = 0, shieldY = 0, shieldWf = 1, shieldHf = 1, shieldCoord = {1, 0, 0, 1},
+		castShieldBorder = ASSETS .. "PlateRegions\\Clean-CastBar-ShieldBorder_Compact",
+		castShieldX = 0, castShieldY = 0, castShieldWf = 1, castShieldHf = 1, castShieldCoord = {1, 0, 0, 1},
 		castGlow = ASSETS .. "PlateRegions\\Clean-CastBar-Glow_Compact",
-		shieldGlow = ASSETS .. "PlateRegions\\Clean-CastBar-Glow_Compact",
+		castShieldGlow = ASSETS .. "PlateRegions\\Clean-CastBar-Glow_Compact",
 		castGlowWf = 2, castGlowHf = 2, castGlowX = 0, castGlowY = 0,
 		castBarW = 92, castBarH = 10,
 		castBoxX = 0, castBoxY = -12, castBoxWf = 1, castBoxHf = 1,
-		normal = {barX = -21, barY = 3, iconX = 9, iconY = 8, iconSize = 10},
-		shield = {barX = -21, barY = 3, iconX = 9, iconY = 8, iconSize = 10},
+		castNormal = {barX = -21, barY = 3, iconX = 9, iconY = 8, iconSize = 10},
+		castShield = {barX = -21, barY = 3, iconX = 9, iconY = 8, iconSize = 10},
 		castTextX = -5.576, castTimerX = -1.274, castTextY = 0.82,
 		iconCoord = {0.08, 0.92, 0.08, 0.92},
 		bgOutset = 0.6,
@@ -176,15 +176,15 @@ local Styles = {
 		mouseoverGlowHighlight = ASSETS .. "PlateRegions\\Refined-HealthBar-MouseoverGlow_Highlight",
 		mouseoverGlowBoth = ASSETS .. "PlateRegions\\Modern-HealthBar-MouseoverGlow_Both",
 		castBorder = ASSETS .. "PlateRegions\\Modern-CastBar-Border_Wide",
-		shieldBorder = ASSETS .. "PlateRegions\\Modern-CastBar-ShieldBorder_Wide",
-		shieldX = 0, shieldY = -10, shieldWf = 1, shieldHf = 1, shieldCoord = {0, 1, 0, 1},
+		castShieldBorder = ASSETS .. "PlateRegions\\Modern-CastBar-ShieldBorder_Wide",
+		castShieldX = 0, castShieldY = -10, castShieldWf = 1, castShieldHf = 1, castShieldCoord = {0, 1, 0, 1},
 		castGlow = ASSETS .. "PlateRegions\\Modern-CastBar-Glow_Wide",
-		shieldGlow = ASSETS .. "PlateRegions\\Modern-CastBar-ShieldGlow_Wide",
+		castShieldGlow = ASSETS .. "PlateRegions\\Modern-CastBar-ShieldGlow_Wide",
 		castGlowWf = 2, castGlowHf = 2, castGlowX = 0, castGlowY = 0,
 		castBarW = 97, castBarH = 10,
 		castBoxX = -6, castBoxY = -13, castBoxWf = 1, castBoxHf = 1,
-		normal = {barX = -10.5, barY = 3, iconX = 12, iconY = 8, iconSize = 12.6},
-		shield = {barX = -10.5, barY = 1, iconX = 12, iconY = 6, iconSize = 11.2},
+		castNormal = {barX = -10.5, barY = 3, iconX = 12, iconY = 8, iconSize = 12.6},
+		castShield = {barX = -10.5, barY = 1, iconX = 12, iconY = 6, iconSize = 11.2},
 		castTextX = -7, castTimerX = -1.5, castTextY = 0.7,
 		iconCoord = {0.06, 0.94, 0.06, 0.94},
 	},
@@ -194,61 +194,61 @@ Styles.Modern.icons = Styles.Refined.icons
 Styles.Refined.layouts = {
 	Compact = setmetatable({
 		castBorder = ASSETS .. "PlateRegions\\Refined-CastBar-Border_Compact",
-		shieldBorder = ASSETS .. "PlateRegions\\Refined-CastBar-ShieldBorder_Compact",
+		castShieldBorder = ASSETS .. "PlateRegions\\Refined-CastBar-ShieldBorder_Compact",
 		castGlow = ASSETS .. "PlateRegions\\Refined-CastBar-Glow_Compact",
-		shieldGlow = ASSETS .. "PlateRegions\\Refined-CastBar-ShieldGlow_Compact",
+		castShieldGlow = ASSETS .. "PlateRegions\\Refined-CastBar-ShieldGlow_Compact",
 		castBarW = 90, castBoxX = -2,
-		normal = {barX = -18.5, barY = 4.5, iconX = 12.5, iconY = 8.5, iconSize = 13.2},
-		shield = {barX = -17.5, barY = 0.5, iconX = 11.5, iconY = 5.06, iconSize = 13.73},
+		castNormal = {barX = -18.5, barY = 4.5, iconX = 12.5, iconY = 8.5, iconSize = 13.2},
+		castShield = {barX = -17.5, barY = 0.5, iconX = 11.5, iconY = 5.06, iconSize = 13.73},
 	}, {__index = Styles.Refined}),
 	IconOutside = setmetatable({
 		castBorder = ASSETS .. "PlateRegions\\Refined-CastBar-Border_IconOutside",
-		shieldBorder = ASSETS .. "PlateRegions\\Refined-CastBar-ShieldBorder_IconOutside",
+		castShieldBorder = ASSETS .. "PlateRegions\\Refined-CastBar-ShieldBorder_IconOutside",
 		castGlow = ASSETS .. "PlateRegions\\Refined-CastBar-Glow_IconOutside",
-		shieldGlow = ASSETS .. "PlateRegions\\Refined-CastBar-ShieldGlow_IconOutside",
+		castShieldGlow = ASSETS .. "PlateRegions\\Refined-CastBar-ShieldGlow_IconOutside",
 		castBarW = 104, castBoxX = -16,
-		normal = {barX = -4.5, barY = 4.5, iconX = 12.5, iconY = 8.5, iconSize = 13.2},
-		shield = {barX = -3.5, barY = 0.5, iconX = 11.5, iconY = 5.06, iconSize = 13.73},
+		castNormal = {barX = -4.5, barY = 4.5, iconX = 12.5, iconY = 8.5, iconSize = 13.2},
+		castShield = {barX = -3.5, barY = 0.5, iconX = 11.5, iconY = 5.06, iconSize = 13.73},
 	}, {__index = Styles.Refined}),
 }
 Styles.Modern.layouts = {
 	Compact = setmetatable({
 		castBorder = ASSETS .. "PlateRegions\\Modern-CastBar-Border_Compact",
-		shieldBorder = ASSETS .. "PlateRegions\\Modern-CastBar-ShieldBorder_Compact",
+		castShieldBorder = ASSETS .. "PlateRegions\\Modern-CastBar-ShieldBorder_Compact",
 		castGlow = ASSETS .. "PlateRegions\\Modern-CastBar-Glow_Compact",
-		shieldGlow = ASSETS .. "PlateRegions\\Modern-CastBar-ShieldGlow_Compact",
+		castShieldGlow = ASSETS .. "PlateRegions\\Modern-CastBar-ShieldGlow_Compact",
 		castBarW = 89, castBoxX = -2,
-		normal = {barX = -18.5, barY = 3, iconX = 12, iconY = 8, iconSize = 12.6},
-		shield = {barX = -18.5, barY = 1, iconX = 12, iconY = 6, iconSize = 11.2},
+		castNormal = {barX = -18.5, barY = 3, iconX = 12, iconY = 8, iconSize = 12.6},
+		castShield = {barX = -18.5, barY = 1, iconX = 12, iconY = 6, iconSize = 11.2},
 	}, {__index = Styles.Modern}),
 	IconOutside = setmetatable({
 		castBorder = ASSETS .. "PlateRegions\\Modern-CastBar-Border_IconOutside",
-		shieldBorder = ASSETS .. "PlateRegions\\Modern-CastBar-ShieldBorder_IconOutside",
+		castShieldBorder = ASSETS .. "PlateRegions\\Modern-CastBar-ShieldBorder_IconOutside",
 		castGlow = ASSETS .. "PlateRegions\\Modern-CastBar-Glow_IconOutside",
-		shieldGlow = ASSETS .. "PlateRegions\\Modern-CastBar-ShieldGlow_IconOutside",
+		castShieldGlow = ASSETS .. "PlateRegions\\Modern-CastBar-ShieldGlow_IconOutside",
 		castBarW = 104, castBoxX = -17,
-		normal = {barX = -3.5, barY = 3, iconX = 12, iconY = 8, iconSize = 12.6},
-		shield = {barX = -3.5, barY = 1, iconX = 12, iconY = 6, iconSize = 11.2},
+		castNormal = {barX = -3.5, barY = 3, iconX = 12, iconY = 8, iconSize = 12.6},
+		castShield = {barX = -3.5, barY = 1, iconX = 12, iconY = 6, iconSize = 11.2},
 	}, {__index = Styles.Modern}),
 }
 Styles.Clean.layouts = {
 	IconLeft = setmetatable({
 		castBorder = ASSETS .. "PlateRegions\\Clean-CastBar-Border_IconLeft",
-		shieldBorder = ASSETS .. "PlateRegions\\Clean-CastBar-ShieldBorder_IconLeft",
+		castShieldBorder = ASSETS .. "PlateRegions\\Clean-CastBar-ShieldBorder_IconLeft",
 		castGlow = ASSETS .. "PlateRegions\\Clean-CastBar-Glow_IconLeft",
-		shieldGlow = ASSETS .. "PlateRegions\\Clean-CastBar-Glow_IconLeft",
+		castShieldGlow = ASSETS .. "PlateRegions\\Clean-CastBar-Glow_IconLeft",
 		castBarW = 103, castBoxX = -18, castTextX = -0.076,
-		normal = {barX = -3, barY = 3, iconX = 11, iconY = 14, iconSize = 16},
-		shield = {barX = -3, barY = 3, iconX = 11, iconY = 14, iconSize = 16},
+		castNormal = {barX = -3, barY = 3, iconX = 11, iconY = 14, iconSize = 16},
+		castShield = {barX = -3, barY = 3, iconX = 11, iconY = 14, iconSize = 16},
 	}, {__index = Styles.Clean}),
 	IconRight = setmetatable({
 		castBorder = ASSETS .. "PlateRegions\\Clean-CastBar-Border_IconRight",
-		shieldBorder = ASSETS .. "PlateRegions\\Clean-CastBar-ShieldBorder_IconRight",
+		castShieldBorder = ASSETS .. "PlateRegions\\Clean-CastBar-ShieldBorder_IconRight",
 		castGlow = ASSETS .. "PlateRegions\\Clean-CastBar-Glow_IconRight",
-		shieldGlow = ASSETS .. "PlateRegions\\Clean-CastBar-Glow_IconRight",
+		castShieldGlow = ASSETS .. "PlateRegions\\Clean-CastBar-Glow_IconRight",
 		castBarW = 103, castBoxX = 1, castTextX = -0.076,
-		normal = {barX = -22, barY = 3, iconX = 117, iconY = 14, iconSize = 16},
-		shield = {barX = -22, barY = 3, iconX = 117, iconY = 14, iconSize = 16},
+		castNormal = {barX = -22, barY = 3, iconX = 117, iconY = 14, iconSize = 16},
+		castShield = {barX = -22, barY = 3, iconX = 117, iconY = 14, iconSize = 16},
 	}, {__index = Styles.Clean}),
 }
 
@@ -339,10 +339,10 @@ end
 
 local function UpdateNameText(Virtual)
 	if not Virtual.RBP_nameText then return end
-	local dbp, S = RBP.dbp, RBP.NP_SCALE
-	Virtual.RBP_nameText:SetFont(RBP.LSM:Fetch("font", dbp.nameText_font), dbp.nameText_size * S, dbp.nameText_outline)
+	local dbp, scale = RBP.dbp, RBP.NP_SCALE
+	Virtual.RBP_nameText:SetFont(RBP.LSM:Fetch("font", dbp.nameText_font), dbp.nameText_size * scale, dbp.nameText_outline)
 	Virtual.RBP_nameText:ClearAllPoints()
-	Virtual.RBP_nameText:SetPoint(dbp.nameText_anchor, Virtual.RBP_healthBar, dbp.nameText_offsetX, dbp.nameText_offsetY + 0.57 * S)
+	Virtual.RBP_nameText:SetPoint(dbp.nameText_anchor, Virtual.RBP_healthBar, dbp.nameText_offsetX, dbp.nameText_offsetY + 0.57 * scale)
 	Virtual.RBP_nameText:SetWidth(dbp.nameText_width)
 	Virtual.RBP_nameText:SetJustifyH(dbp.nameText_anchor)
 	Virtual.RBP_nameText:SetTextColor(unpack(dbp.nameText_color))
@@ -360,15 +360,15 @@ end
 
 local function UpdateLevelText(Virtual)
 	if not Virtual.RBP_levelText then return end
-	local dbp, level = RBP.dbp, FixedAnchors.level
+	local dbp, anchors = RBP.dbp, FixedAnchors.level
 	Virtual.RBP_levelText:SetFont(RBP.LSM:Fetch("font", dbp.levelText_font), dbp.levelText_size * RBP.NP_SCALE, dbp.levelText_outline)
-	PlaceOnHealthBar(Virtual.RBP_levelText, Virtual, level[dbp.levelText_anchor] or level.Right, dbp.levelText_offsetX, dbp.levelText_offsetY)
+	PlaceOnHealthBar(Virtual.RBP_levelText, Virtual, anchors[dbp.levelText_anchor] or anchors.Right, dbp.levelText_offsetX, dbp.levelText_offsetY)
 end
 
 local function UpdateArenaIDText(Virtual)
-	local dbp, arena = RBP.dbp, FixedAnchors.arena
+	local dbp, anchors = RBP.dbp, FixedAnchors.arena
 	Virtual.RBP_ArenaIDText:SetFont(RBP.LSM:Fetch("font", dbp.ArenaIDText_font), dbp.ArenaIDText_size * RBP.NP_SCALE, dbp.ArenaIDText_outline)
-	PlaceOnHealthBar(Virtual.RBP_ArenaIDText, Virtual, arena[dbp.ArenaIDText_anchor] or arena.Right, dbp.ArenaIDText_offsetX, dbp.ArenaIDText_offsetY)
+	PlaceOnHealthBar(Virtual.RBP_ArenaIDText, Virtual, anchors[dbp.ArenaIDText_anchor] or anchors.Right, dbp.ArenaIDText_offsetX, dbp.ArenaIDText_offsetY)
 end
 
 local function SetupArenaIDText(Virtual)
@@ -601,19 +601,19 @@ end
 local function UpdateTargetGlowVisibility(Virtual)
 	local dbp = RBP.dbp
 	local isTarget = Virtual.RBP_isTarget
-	local glow, highlight = Virtual.RBP_targetGlow, Virtual.RBP_targetHighlight
-	if glow then
+	local targetGlow, targetHighlight = Virtual.RBP_targetGlow, Virtual.RBP_targetHighlight
+	if targetGlow then
 		if isTarget and dbp.showTargetGlowBorder then
-			glow:Show()
+			targetGlow:Show()
 		else
-			glow:Hide()
+			targetGlow:Hide()
 		end
 	end
-	if highlight then
+	if targetHighlight then
 		if isTarget and dbp.showTargetHighlight then
-			highlight:Show()
+			targetHighlight:Show()
 		else
-			highlight:Hide()
+			targetHighlight:Hide()
 		end
 	end
 end
@@ -621,29 +621,29 @@ end
 local function UpdateTargetGlow(Virtual)
 	local dbp = RBP.dbp
 	if dbp.showTargetGlowBorder then
-		local glow = Virtual.RBP_targetGlow
-		if not glow then
-			glow = Virtual.RBP_healthBar:CreateTexture(nil, "OVERLAY")
-			Virtual.RBP_targetGlow = glow
+		local targetGlow = Virtual.RBP_targetGlow
+		if not targetGlow then
+			targetGlow = Virtual.RBP_healthBar:CreateTexture(nil, "OVERLAY")
+			Virtual.RBP_targetGlow = targetGlow
 		end
 		local style = RBP.healthStyle
-		glow:SetTexture(dbp.targetGlow_Gradient and style.targetGlowBorderGradient or style.targetGlowBorder)
-		glow:SetVertexColor(unpack(dbp.targetGlow_Color))
-		glow:SetAlpha(dbp.targetGlow_Alpha)
-		glow:SetSize(RBP.NP_WIDTH * 2, RBP.NP_HEIGHT * 2)
-		glow:SetPoint("CENTER", -RBP.HB_CENTER_X, -RBP.HB_CENTER_Y)
+		targetGlow:SetTexture(dbp.targetGlow_Gradient and style.targetGlowBorderGradient or style.targetGlowBorder)
+		targetGlow:SetVertexColor(unpack(dbp.targetGlow_Color))
+		targetGlow:SetAlpha(dbp.targetGlow_Alpha)
+		targetGlow:SetSize(RBP.NP_WIDTH * 2, RBP.NP_HEIGHT * 2)
+		targetGlow:SetPoint("CENTER", -RBP.HB_CENTER_X, -RBP.HB_CENTER_Y)
 	end
 	if dbp.showTargetHighlight then
-		local highlight = Virtual.RBP_targetHighlight
-		if not highlight then
-			highlight = Virtual.RBP_healthBar:CreateTexture(nil, "ARTWORK")
-			highlight:SetAllPoints(Virtual.RBP_ogHealthBarTex)
-			highlight:SetBlendMode("ADD")
-			Virtual.RBP_targetHighlight = highlight
+		local targetHighlight = Virtual.RBP_targetHighlight
+		if not targetHighlight then
+			targetHighlight = Virtual.RBP_healthBar:CreateTexture(nil, "ARTWORK")
+			targetHighlight:SetAllPoints(Virtual.RBP_ogHealthBarTex)
+			targetHighlight:SetBlendMode("ADD")
+			Virtual.RBP_targetHighlight = targetHighlight
 		end
-		highlight:SetTexture(Virtual.RBP_healthBarTexPath)
-		highlight:SetVertexColor(unpack(dbp.targetHighlight_Color))
-		highlight:SetAlpha(dbp.targetHighlight_Alpha)
+		targetHighlight:SetTexture(Virtual.RBP_healthBarTexPath)
+		targetHighlight:SetVertexColor(unpack(dbp.targetHighlight_Color))
+		targetHighlight:SetAlpha(dbp.targetHighlight_Alpha)
 	end
 	UpdateTargetGlowVisibility(Virtual)
 end
@@ -666,47 +666,10 @@ local function SetupCastBarBorder(Virtual)
 	Virtual.RBP_castBarBorder:Hide()
 end
 
-local function UpdateCastBarArt(Virtual)
-	local dbp, style, S = RBP.dbp, RBP.castStyle, RBP.NP_SCALE
-	local border, shield = Virtual.RBP_castBarBorder, Virtual.RBP_shieldCastBarBorder
-	border:SetTexture(style.castBorder)
-	border:SetTexCoord(1, 0, 0, 1)
-	shield:SetTexture(style.shieldBorder)
-	shield:SetTexCoord(unpack(style.shieldCoord))
-	if RBP.castStyleKey == "Clean" then
-		border:SetVertexColor(0, 0, 0)
-		shield:SetVertexColor(0, 0, 0)
-	else
-		border:SetVertexColor(unpack(dbp.castBar_borderColor))
-		shield:SetVertexColor(unpack(dbp.castBar_protectedBorderColor))
-	end
-	shield:SetPoint("CENTER", Virtual.RBP_ogCastBarBorder, style.shieldX * S, style.shieldY * S)
-	shield:SetSize(RBP.NP_WIDTH * style.shieldWf, RBP.NP_HEIGHT * style.shieldHf)
-	local icon = Virtual.RBP_spellIcon
-	if style.iconCoord then
-		if not Virtual.RBP_spellIconNativeCoord then
-			Virtual.RBP_spellIconNativeCoord = {icon:GetTexCoord()}
-		end
-		icon:SetTexCoord(unpack(style.iconCoord))
-	elseif Virtual.RBP_spellIconNativeCoord then
-		icon:SetTexCoord(unpack(Virtual.RBP_spellIconNativeCoord))
-		Virtual.RBP_spellIconNativeCoord = nil
-	end
-	if Virtual.RBP_castGlow then
-		Virtual.RBP_castGlow:SetTexture(style.castGlow)
-		Virtual.RBP_castGlow:SetPoint("CENTER", Virtual.RBP_castBarBorder, style.castGlowX * S, style.castGlowY * S)
-		Virtual.RBP_castGlow:SetSize(RBP.NP_WIDTH * style.castGlowWf, RBP.NP_HEIGHT * style.castGlowHf)
-		Virtual.RBP_shieldCastGlow:SetTexture(style.shieldGlow)
-		Virtual.RBP_shieldCastGlow:SetPoint("CENTER", Virtual.RBP_shieldCastBarBorder, style.castGlowX * S, style.castGlowY * S)
-		Virtual.RBP_shieldCastGlow:SetSize(RBP.NP_WIDTH * style.castGlowWf, RBP.NP_HEIGHT * style.castGlowHf)
-	end
-end
-
 local function SetupShieldCastBarBorder(Virtual)
 	if Virtual.RBP_shieldCastBarBorder then return end
 	Virtual.RBP_shieldCastBarBorder = Virtual.RBP_regionsWrapper:CreateTexture(nil, "ARTWORK")
 	Virtual.RBP_shieldCastBarBorder:Hide()
-	UpdateCastBarArt(Virtual)
 end
 
 local function SetupCastBarTex(Virtual)
@@ -829,20 +792,20 @@ local function UpdateCastBarRegionsVisibility(Virtual)
 	if Virtual.RBP_ogShieldCastBarBorderIsShown then
 		Virtual.RBP_castBarBorder:Hide()
 		Virtual.RBP_shieldCastBarBorder:Show()
-		Virtual.RBP_castBarExpectedY = style.shield.barY * RBP.NP_SCALE
+		Virtual.RBP_castBarExpectedY = style.castShield.barY * RBP.NP_SCALE
 	else
 		Virtual.RBP_castBarBorder:Show()
 		Virtual.RBP_shieldCastBarBorder:Hide()
-		Virtual.RBP_castBarExpectedY = style.normal.barY * RBP.NP_SCALE
+		Virtual.RBP_castBarExpectedY = style.castNormal.barY * RBP.NP_SCALE
 	end
 end
 
 local function UpdateCastBarRegionsAnchor(Virtual)
-	local style, S = RBP.castStyle, RBP.NP_SCALE
-	local state = Virtual.RBP_ogShieldCastBarBorderIsShown and style.shield or style.normal
-	Virtual.RBP_castBar:SetPoint("BOTTOMRIGHT", Virtual.RBP_ogCastBarBorder, state.barX * S, Virtual.RBP_castBarExpectedY)
-	Virtual.RBP_spellIcon:SetPoint("CENTER", Virtual.RBP_ogCastBarBorder, "BOTTOMLEFT", state.iconX * S, state.iconY * S)
-	Virtual.RBP_spellIcon:SetSize(state.iconSize * S, state.iconSize * S)
+	local style, scale = RBP.castStyle, RBP.NP_SCALE
+	local state = Virtual.RBP_ogShieldCastBarBorderIsShown and style.castShield or style.castNormal
+	Virtual.RBP_castBar:SetPoint("BOTTOMRIGHT", Virtual.RBP_ogCastBarBorder, state.barX * scale, Virtual.RBP_castBarExpectedY)
+	Virtual.RBP_spellIcon:SetPoint("CENTER", Virtual.RBP_ogCastBarBorder, "BOTTOMLEFT", state.iconX * scale, state.iconY * scale)
+	Virtual.RBP_spellIcon:SetSize(state.iconSize * scale, state.iconSize * scale)
 end
 
 local function SetupCastSpark(Virtual)
@@ -858,47 +821,36 @@ end
 local function SetupCastGlow(Virtual)
 	if Virtual.RBP_castGlow then return end
 	Virtual.RBP_castGlow = Virtual:CreateTexture(nil, "OVERLAY")
-	Virtual.RBP_castGlow:SetVertexColor(0.25, 0.75, 0.25)
-	Virtual.RBP_shieldCastGlow = Virtual:CreateTexture(nil, "OVERLAY")
-	Virtual.RBP_shieldCastGlow:SetVertexColor(0.25, 0.75, 0.25)
-	UpdateCastBarArt(Virtual)
-	local dbp = RBP.dbp
 	Virtual.RBP_castGlow:Hide()
-	Virtual.RBP_shieldCastGlow:Hide()
-	if dbp.enableCastGlow then
-		Virtual.RBP_castBar:HookScript("OnShow", function()
-			local unit = Virtual.namePlateUnitToken or Virtual.RBP_unitToken
-			if unit and UnitIsUnit(unit.."target", "player") and not UnitIsUnit("target", unit) then
-				local glow
-				if Virtual.RBP_ogShieldCastBarBorder:IsShown() then
-					glow = Virtual.RBP_shieldCastGlow
-				elseif Virtual.RBP_ogCastBarBorder:IsShown() then
-					glow = Virtual.RBP_castGlow
-				end
-				if glow then
-					if UnitCanAttack("player", unit) then
-						glow:SetVertexColor(1, 0, 0)
-					else
-						glow:SetVertexColor(0.25, 0.75, 0.25)
-					end
-					glow:Show()
-					Virtual.RBP_castGlowIsShown = true
-				end
-			end
-		end)
-		Virtual.RBP_castBar:HookScript("OnValueChanged", function()
-			if Virtual.RBP_castGlowIsShown and Virtual.RBP_isTarget then
-				Virtual.RBP_castGlow:Hide()
-				Virtual.RBP_shieldCastGlow:Hide()
-				Virtual.RBP_castGlowIsShown = nil
-			end
-		end)
-		Virtual.RBP_castBar:HookScript("OnHide", function()
-			Virtual.RBP_castGlow:Hide()
-			Virtual.RBP_shieldCastGlow:Hide()
-			Virtual.RBP_castGlowIsShown = nil
-		end)
+end
+
+local function UpdateCastBarArt(Virtual)
+	local dbp, style, scale = RBP.dbp, RBP.castStyle, RBP.NP_SCALE
+	local castBarBorder, shieldCastBarBorder = Virtual.RBP_castBarBorder, Virtual.RBP_shieldCastBarBorder
+	castBarBorder:SetTexture(style.castBorder)
+	castBarBorder:SetTexCoord(1, 0, 0, 1)
+	shieldCastBarBorder:SetTexture(style.castShieldBorder)
+	shieldCastBarBorder:SetTexCoord(unpack(style.castShieldCoord))
+	if RBP.castStyleKey == "Clean" then
+		castBarBorder:SetVertexColor(0, 0, 0)
+		shieldCastBarBorder:SetVertexColor(0, 0, 0)
+	else
+		castBarBorder:SetVertexColor(unpack(dbp.castBar_borderColor))
+		shieldCastBarBorder:SetVertexColor(unpack(dbp.castBar_protectedBorderColor))
 	end
+	shieldCastBarBorder:SetPoint("CENTER", Virtual.RBP_ogCastBarBorder, style.castShieldX * scale, style.castShieldY * scale)
+	shieldCastBarBorder:SetSize(RBP.NP_WIDTH * style.castShieldWf, RBP.NP_HEIGHT * style.castShieldHf)
+	local spellIcon = Virtual.RBP_spellIcon
+	if style.iconCoord then
+		if not Virtual.RBP_spellIconNativeCoord then
+			Virtual.RBP_spellIconNativeCoord = {spellIcon:GetTexCoord()}
+		end
+		spellIcon:SetTexCoord(unpack(style.iconCoord))
+	elseif Virtual.RBP_spellIconNativeCoord then
+		spellIcon:SetTexCoord(unpack(Virtual.RBP_spellIconNativeCoord))
+		Virtual.RBP_spellIconNativeCoord = nil
+	end
+	Virtual.RBP_castGlow:SetSize(RBP.NP_WIDTH * style.castGlowWf, RBP.NP_HEIGHT * style.castGlowHf)
 end
 
 local function SetupCastBarTexFull(Virtual)
@@ -910,10 +862,27 @@ local function SetupCastBarTexFull(Virtual)
 end
 
 local function UpdateCastBarSize(Virtual)
-	local dbp, style, S = RBP.dbp, RBP.castStyle, RBP.NP_SCALE
-	Virtual.RBP_castBar:SetSize(style.castBarW * S, style.castBarH * S)
-	Virtual.RBP_ogCastBarBorder:SetPoint("CENTER", dbp.globalOffsetX + dbp.castBar_offsetX - RBP.HB_CENTER_X + style.castBoxX * S, dbp.globalOffsetY + dbp.castBar_offsetY + style.castBoxY * S)
+	local dbp, style, scale = RBP.dbp, RBP.castStyle, RBP.NP_SCALE
+	Virtual.RBP_castBar:SetSize(style.castBarW * scale, style.castBarH * scale)
+	Virtual.RBP_ogCastBarBorder:SetPoint("CENTER", dbp.globalOffsetX + dbp.castBar_offsetX - RBP.HB_CENTER_X + style.castBoxX * scale, dbp.globalOffsetY + dbp.castBar_offsetY + style.castBoxY * scale)
 	Virtual.RBP_ogCastBarBorder:SetSize(RBP.NP_WIDTH * style.castBoxWf, RBP.NP_HEIGHT * style.castBoxHf)
+end
+
+local function UpdateCastGlow(Virtual)
+	local castGlow = Virtual.RBP_castGlow
+	if not castGlow:IsShown() then return end
+	local dbp, style, scale = RBP.dbp, RBP.castStyle, RBP.NP_SCALE
+	local shielded = Virtual.RBP_ogShieldCastBarBorderIsShown
+	castGlow:SetTexture(shielded and style.castShieldGlow or style.castGlow)
+	castGlow:SetPoint("CENTER", shielded and Virtual.RBP_shieldCastBarBorder or Virtual.RBP_castBarBorder, style.castGlowX * scale, style.castGlowY * scale)
+	castGlow:SetVertexColor(unpack(Virtual.RBP_castGlowHostile and dbp.castGlow_hostileColor or dbp.castGlow_friendlyColor))
+end
+
+local function UpdateCastBarVisuals(Virtual)
+	UpdateCastBarRegionsVisibility(Virtual)
+	UpdateCastBarRegionsAnchor(Virtual)
+	UpdateCastBarSkin(Virtual)
+	UpdateCastGlow(Virtual)
 end
 
 local function HookCastBarScripts(Virtual)
@@ -936,11 +905,15 @@ local function HookCastBarScripts(Virtual)
 		maxCastVal = max and max > 0 and max or nil
 		if Virtual.RBP_healthBarIsShown and maxCastVal then
 			Virtual.RBP_castBarIsShown = true
-			local unit = Virtual.namePlateUnitToken or Virtual.RBP_unitToken or (Virtual.RBP_isTarget and "target") or (Virtual.RBP_isHighlighted and "mouseover")
-			UpdateCastTextString(Virtual, unit)
-			UpdateCastBarRegionsVisibility(Virtual)
-			UpdateCastBarRegionsAnchor(Virtual)
-			UpdateCastBarSkin(Virtual)
+			Virtual.RBP_ogShieldCastBarBorderIsShown = Virtual.RBP_ogShieldCastBarBorder:IsShown()
+			local unit = Virtual.namePlateUnitToken or Virtual.RBP_unitToken
+			UpdateCastTextString(Virtual, unit or (Virtual.RBP_isTarget and "target") or (Virtual.RBP_isHighlighted and "mouseover"))
+			UpdateCastBarVisuals(Virtual)
+			if dbp.castGlow_enable and unit and not UnitIsUnit("target", unit) and UnitIsUnit(unit .. "target", "player") then
+				Virtual.RBP_castGlowHostile = UnitCanAttack("player", unit)
+				Virtual.RBP_castGlow:Show()
+				UpdateCastGlow(Virtual)
+			end
 			if dbp.castBar_showSpark then
 				Virtual.RBP_castSpark:Hide()
 				Virtual.RBP_castBarInitSpark = true
@@ -1045,6 +1018,8 @@ local function HookCastBarScripts(Virtual)
 		delayedCastBarOnShow:Hide()
 		castTimerText:Hide()
 		Virtual.RBP_castBarIsShown = nil
+		Virtual.RBP_castGlow:Hide()
+		Virtual.RBP_castGlowHostile = nil
 		Virtual.RBP_castBarInitSpark = nil
 		Virtual.RBP_castBarTexCrop = nil
 		Virtual.RBP_channelingFlag = nil
@@ -1110,15 +1085,15 @@ local function HookCastBarScripts(Virtual)
 			end
 			if currCastVal and Virtual.RBP_castBarIsShown then
 				local delta = val - currCastVal
-				local flag = Virtual.RBP_channelingFlag
-				if flag == 1 then
+				local channelingFlag = Virtual.RBP_channelingFlag
+				if channelingFlag == 1 then
 					if delta > 0 or castDelta and delta < castDelta * 1.5 - 0.01 then
 						pushed = true
 						if castDelta then castDelta = castDelta * 1.5 end
 					elseif delta < 0 then
 						castDelta = delta
 					end
-				elseif flag == 0 and delta < 0 then
+				elseif channelingFlag == 0 and delta < 0 then
 					pushed = true
 				end
 			end
@@ -1138,14 +1113,14 @@ local function HookCastBarScripts(Virtual)
 					castBarTex:SetTexCoord(0, 1, 0, 1)
 					texCropped = nil
 				end
-				local t = Virtual.RBP_channelingFlag == 1 and val or max - val
-				local tenths = math_floor(t * 10 + 0.5)
+				local remaining = Virtual.RBP_channelingFlag == 1 and val or max - val
+				local tenths = math_floor(remaining * 10 + 0.5)
 				local checkAnchor = pushed or anchorCheckPending
 				anchorCheckPending = pushed
 				if lastTimerTenths ~= tenths then
 					lastTimerTenths = tenths
 					if castTimerText:IsShown() then
-						castTimerText:SetFormattedText("%.1f", t)
+						castTimerText:SetFormattedText("%.1f", remaining)
 					end
 					checkAnchor = true
 				end
@@ -1170,16 +1145,16 @@ end
 
 local function SetupBossIcon(Virtual)
 	local dbp = RBP.dbp
-	local boss = FixedAnchors.boss
+	local anchors = FixedAnchors.boss
 	Virtual.RBP_bossIcon:SetSize(dbp.bossIcon_size * RBP.NP_SCALE, dbp.bossIcon_size * RBP.NP_SCALE)
-	PlaceOnHealthBar(Virtual.RBP_bossIcon, Virtual, boss[dbp.bossIcon_anchor] or boss.Right, dbp.bossIcon_offsetX, dbp.bossIcon_offsetY)
+	PlaceOnHealthBar(Virtual.RBP_bossIcon, Virtual, anchors[dbp.bossIcon_anchor] or anchors.Right, dbp.bossIcon_offsetX, dbp.bossIcon_offsetY)
 end
 
 local function SetupRaidTargetIcon(Virtual)
 	local dbp = RBP.dbp
-	local raid = RBP.healthStyle.icons.raid
+	local anchors = RBP.healthStyle.icons.raid
 	Virtual.RBP_raidTargetIcon:SetSize(dbp.raidTargetIcon_size * RBP.NP_SCALE, dbp.raidTargetIcon_size * RBP.NP_SCALE)
-	PlaceOnHealthBar(Virtual.RBP_raidTargetIcon, Virtual, raid[dbp.raidTargetIcon_anchor] or raid.Right, dbp.raidTargetIcon_offsetX, dbp.raidTargetIcon_offsetY)
+	PlaceOnHealthBar(Virtual.RBP_raidTargetIcon, Virtual, anchors[dbp.raidTargetIcon_anchor] or anchors.Right, dbp.raidTargetIcon_offsetX, dbp.raidTargetIcon_offsetY)
 end
 
 local SetupEliteIcon
@@ -1196,17 +1171,17 @@ do
 	function SetupEliteIcon(Virtual)
 		local dbp = RBP.dbp
 		local eliteIcon = Virtual.RBP_eliteIcon
-		local icon = EliteIcons[dbp.eliteIcon_style] or EliteIcons.Classic
-		local spec = RBP.healthStyle.icons.elite[icon.anchor]
+		local eliteStyle = EliteIcons[dbp.eliteIcon_style] or EliteIcons.Classic
+		local anchors = RBP.healthStyle.icons.elite[eliteStyle.anchor]
 		eliteIcon:SetVertexColor(unpack(dbp.eliteIcon_color))
-		eliteIcon:SetTexture(icon.tex)
-		eliteIcon:SetSize(icon.w * dbp.eliteIcon_widthScale * RBP.NP_SCALE, icon.h * dbp.eliteIcon_heightScale * RBP.NP_SCALE)
+		eliteIcon:SetTexture(eliteStyle.tex)
+		eliteIcon:SetSize(eliteStyle.w * dbp.eliteIcon_widthScale * RBP.NP_SCALE, eliteStyle.h * dbp.eliteIcon_heightScale * RBP.NP_SCALE)
 		if dbp.eliteIcon_anchor == "Left" then
-			eliteIcon:SetTexCoord(icon.r, icon.l, icon.t, icon.b)
-			PlaceOnHealthBar(eliteIcon, Virtual, spec.Left, dbp.eliteIcon_offsetX, dbp.eliteIcon_offsetY)
+			eliteIcon:SetTexCoord(eliteStyle.r, eliteStyle.l, eliteStyle.t, eliteStyle.b)
+			PlaceOnHealthBar(eliteIcon, Virtual, anchors.Left, dbp.eliteIcon_offsetX, dbp.eliteIcon_offsetY)
 		else
-			eliteIcon:SetTexCoord(icon.l, icon.r, icon.t, icon.b)
-			PlaceOnHealthBar(eliteIcon, Virtual, spec.Right, dbp.eliteIcon_offsetX, dbp.eliteIcon_offsetY)
+			eliteIcon:SetTexCoord(eliteStyle.l, eliteStyle.r, eliteStyle.t, eliteStyle.b)
+			PlaceOnHealthBar(eliteIcon, Virtual, anchors.Right, dbp.eliteIcon_offsetX, dbp.eliteIcon_offsetY)
 		end
 	end
 end
@@ -1220,9 +1195,9 @@ local function SetupClassIcon(Virtual)
 		Virtual.RBP_classIcon = Virtual.RBP_classIconFrame:CreateTexture(nil, "BORDER")
 		Virtual.RBP_classIconFrame:Hide()
 	end
-	local class = RBP.healthStyle.icons.class
+	local anchors = RBP.healthStyle.icons.class
 	Virtual.RBP_classIcon:SetSize(dbp.classIcon_size * RBP.NP_SCALE, dbp.classIcon_size * RBP.NP_SCALE)
-	PlaceOnHealthBar(Virtual.RBP_classIcon, Virtual, class[dbp.classIcon_anchor] or class.Right, dbp.classIcon_offsetX, dbp.classIcon_offsetY)
+	PlaceOnHealthBar(Virtual.RBP_classIcon, Virtual, anchors[dbp.classIcon_anchor] or anchors.Right, dbp.classIcon_offsetX, dbp.classIcon_offsetY)
 end
 
 local function UpdateClassIcon(Virtual)
@@ -1780,7 +1755,7 @@ local function DelayedUpdate(Virtual, fromOnShow)
 	local wasTarget = Virtual.RBP_isTarget
 	if hasModernEngine then
 		if fromOnShow then
-			RBP.targetedPlate = C_NamePlate.GetNamePlateForUnit("target")		
+			RBP.targetedPlate = C_NamePlate.GetNamePlateForUnit("target")
 		end
 		Virtual.RBP_isTarget = Plate == RBP.targetedPlate
 	else
@@ -1800,9 +1775,12 @@ local function DelayedUpdate(Virtual, fromOnShow)
 		if Virtual.RBP_totemPlate_targetGlow then
 			Virtual.RBP_totemPlate_targetGlow:Show()
 		end
-		if Virtual.RBP_castBarIsShown and not Virtual.RBP_castText:GetText() then
-			UpdateCastTextString(Virtual, "target")
-			UpdateCastBarSkin(Virtual)
+		if Virtual.RBP_castBarIsShown then
+			Virtual.RBP_castGlow:Hide()
+			if not Virtual.RBP_castText:GetText() then
+				UpdateCastTextString(Virtual, "target")
+				UpdateCastBarSkin(Virtual)
+			end
 		end
 	else
 		if Virtual.RBP_totemPlate_targetGlow then
@@ -1939,6 +1917,7 @@ local function SetupRefinedPlate(Virtual)
 	SetupCastTimer(Virtual)
 	SetupCastSpark(Virtual)
 	SetupCastGlow(Virtual)
+	UpdateCastBarArt(Virtual)
 	SetupCastBarTexFull(Virtual)
 	HookCastBarScripts(Virtual)
 	SetupBossIcon(Virtual)
@@ -2107,8 +2086,8 @@ local function UpdateClassColor(Virtual)
 	if classColor and ((class == "FRIENDLY_PLAYER" and dbp.nameText_classColorFriends) or (class ~= "FRIENDLY_PLAYER" and dbp.nameText_classColorEnemies)) then
 		Virtual.RBP_nameColorR, Virtual.RBP_nameColorG, Virtual.RBP_nameColorB = classColor[1], classColor[2], classColor[3]
 	elseif not class and dbp.nameText_reactionColorNPCs then
-		local c = Virtual.RBP_customColor
-		Virtual.RBP_nameColorR, Virtual.RBP_nameColorG, Virtual.RBP_nameColorB = c[1], c[2], c[3]
+		local color = Virtual.RBP_customColor
+		Virtual.RBP_nameColorR, Virtual.RBP_nameColorG, Virtual.RBP_nameColorB = color[1], color[2], color[3]
 	else
 		Virtual.RBP_nameColorR, Virtual.RBP_nameColorG, Virtual.RBP_nameColorB = unpack(dbp.nameText_color)
 	end
@@ -3176,13 +3155,11 @@ function RBP:UpdateAllCastBars()
 		else
 			Virtual.RBP_castBarTexCrop = nil
 		end
-	end
-end
-
-function RBP:UpdateAllCastBarBorders()
-	for _, Virtual in pairs(VirtualPlates) do
-		UpdateCastBarArt(Virtual)
-		UpdateCastBarSkin(Virtual)
+		if dbp.castGlow_enable then
+			UpdateCastGlow(Virtual)
+		else
+			Virtual.RBP_castGlow:Hide()
+		end
 	end
 end
 
@@ -3325,7 +3302,6 @@ function RBP:UpdateProfile()
 	self:UpdateAllBarlessPlates()
 	self:UpdateAllHealthBars()
 	self:UpdateAllCastBars()
-	self:UpdateAllCastBarBorders()
 	self:UpdateAllIcons()
 	self:UpdateAllGlows()
 	self:BuildBlacklistUI()
@@ -3352,6 +3328,7 @@ RBP.InitPlatesClickboxes = InitPlatesClickboxes
 RBP.ClickboxAttributeUpdater = ClickboxAttributeUpdater
 RBP.UpdateClickboxOutOfCombat = UpdateClickboxOutOfCombat
 RBP.CheckNameplateSize = CheckNameplateSize
+RBP.UpdateCastBarVisuals = UpdateCastBarVisuals
 RBP.RefreshGroupVisuals = RefreshGroupVisuals
 RBP.UpdateRaidIcon = UpdateRaidIcon
 RBP.UpdateComboPoints = UpdateComboPoints
