@@ -21,7 +21,6 @@ Built around the default nameplates, enhancing them with visual refinements, use
 - Improved compatibility with different versions of AwesomeWotlk.
 
 ## Recommendations
-- Gladdy’s Totem Plates module may conflict with this addon. Disable the module to ensure proper functionality.
 - The Retail-like stacking system was adapted from Cheeta's WeakAura. Delete or disable it to avoid conflicts.
 - Users of Someweirdhuman's AwesomeWotlk must disable its hitbox CVars and use this addon's clickbox settings.
 
@@ -66,7 +65,7 @@ Built around the default nameplates, enhancing them with visual refinements, use
 </details>
 
 ## Installation  
-1. [Download](https://github.com/KhalGH/RefinedBlizzPlates-WotLK/releases/download/v1.14.1/RefinedBlizzPlates-v1.14.1.zip) the addon
+1. [Download](https://github.com/KhalGH/RefinedBlizzPlates-WotLK/releases/download/v1.14.2/RefinedBlizzPlates-v1.14.2.zip) the addon
 2. Extract the **!!RefinedBlizzPlates** folder into `World of Warcraft/Interface/AddOns/`.
 3. Restart the game and enable the addon.  
 
@@ -79,6 +78,6 @@ The addon supports features from certain client modifications that are popular i
 **Disclaimer**: Some servers may have specific rules regarding the use of client modifications. Please check your server's policy to ensure they are allowed before using them.
 
 ## Information  
-- **Addon Version:** 1.14.1  
+- **Addon Version:** 1.14.2  
 - **Game Version:** 3.3.5a (WotLK)  
 - **Author:** Khal  
