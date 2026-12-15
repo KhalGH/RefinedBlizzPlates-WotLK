@@ -702,8 +702,8 @@ end
 local function UpdateCastBarBg(Virtual)
 	local dbp = RBP.dbp
 	local outset = (RBP.castStyle.bgOutset or 0) * RBP.NP_SCALE
-	Virtual.RBP_castBarBg:SetPoint("TOPLEFT", -outset, outset)
-	Virtual.RBP_castBarBg:SetPoint("BOTTOMRIGHT", outset, -outset)
+	Virtual.RBP_castBarBg:SetPoint("TOPLEFT", Virtual.RBP_castBar, -outset, outset)
+	Virtual.RBP_castBarBg:SetPoint("BOTTOMRIGHT", Virtual.RBP_castBar, outset, -outset)
 	Virtual.RBP_castBarBg:SetTexture(RBP.LSM:Fetch("statusbar", dbp.castBar_bgTex))
 	Virtual.RBP_castBarBg:SetVertexColor(unpack(dbp.castBar_bgColor))
 	Virtual.RBP_castBarBg:SetAlpha(dbp.castBar_bgAlpha)
@@ -711,8 +711,9 @@ end
 
 local function SetupCastBarBg(Virtual)
 	if Virtual.RBP_castBarBg then return end
-	Virtual.RBP_castBarBg = Virtual.RBP_castBar:CreateTexture(nil, "BACKGROUND")
+	Virtual.RBP_castBarBg = Virtual:CreateTexture(nil, "BACKGROUND")
 	UpdateCastBarBg(Virtual)
+	Virtual.RBP_castBarBg:Hide()
 end
 
 local function UpdateCastText(Virtual)
@@ -810,7 +811,7 @@ end
 
 local function SetupCastSpark(Virtual)
 	if Virtual.RBP_castSpark then return end
-	Virtual.RBP_castSpark = Virtual.RBP_castBar:CreateTexture(nil, "ARTWORK")
+	Virtual.RBP_castSpark = Virtual.RBP_regionsWrapper:CreateTexture(nil, "ARTWORK")
 	Virtual.RBP_castSpark:SetTexture("Interface\\CastingBar\\UI-CastingBar-Spark")
 	Virtual.RBP_castSpark:SetBlendMode("ADD")
 	Virtual.RBP_castSpark:SetPoint("CENTER", Virtual.RBP_castBarTex, "RIGHT")
@@ -888,6 +889,8 @@ end
 local function HookCastBarScripts(Virtual)
 	local Plate = Virtual.RealPlate
 	local castBar = Virtual.RBP_castBar
+	local castBarBg = Virtual.RBP_castBarBg
+	local castSpark = Virtual.RBP_castSpark
 	local castBarBorder = Virtual.RBP_castBarBorder
 	local shieldCastBarBorder = Virtual.RBP_shieldCastBarBorder
 	local spellIcon = Virtual.RBP_spellIcon
@@ -896,31 +899,34 @@ local function HookCastBarScripts(Virtual)
 	local castText = Virtual.RBP_castText
 	local castTimerText = Virtual.RBP_castTimerText
 	local firstCastVal, secondCastVal, currCastVal, maxCastVal, lastOVC, channelingCompleted, castingFailed, alpha, lastTimerTenths, texCropped, castDelta, anchorCheckPending
+	local function InitCastBarRegions()
+		local dbp = RBP.dbp
+		Virtual.RBP_castBarIsShown = true
+		local unit = Virtual.namePlateUnitToken or Virtual.RBP_unitToken
+		UpdateCastTextString(Virtual, unit or (Virtual.RBP_isTarget and "target") or (Virtual.RBP_isHighlighted and "mouseover"))
+		UpdateCastBarVisuals(Virtual)
+		if dbp.castGlow_enable and unit and not UnitIsUnit("target", unit) and UnitIsUnit(unit .. "target", "player") then
+			Virtual.RBP_castGlowHostile = UnitCanAttack("player", unit)
+			Virtual.RBP_castGlow:Show()
+			UpdateCastGlow(Virtual)
+		end
+		if dbp.castBar_showSpark then
+			Virtual.RBP_castSpark:Hide()
+			Virtual.RBP_castBarInitSpark = true
+		end
+		if dbp.castBar_progressiveTexCrop then
+			Virtual.RBP_castBarTexCrop = true
+		end
+	end
 	local delayedCastBarOnShow = CreateFrame("Frame")
 	delayedCastBarOnShow:SetScript("OnUpdate", function(self)
 		self:Hide()
 		if not castBar:IsShown() or not Virtual.RBP_isShown then return end
 		local max = select(2, castBar:GetMinMaxValues())
-		local dbp = RBP.dbp
 		maxCastVal = max and max > 0 and max or nil
 		if Virtual.RBP_healthBarIsShown and maxCastVal then
-			Virtual.RBP_castBarIsShown = true
 			Virtual.RBP_ogShieldCastBarBorderIsShown = Virtual.RBP_ogShieldCastBarBorder:IsShown()
-			local unit = Virtual.namePlateUnitToken or Virtual.RBP_unitToken
-			UpdateCastTextString(Virtual, unit or (Virtual.RBP_isTarget and "target") or (Virtual.RBP_isHighlighted and "mouseover"))
-			UpdateCastBarVisuals(Virtual)
-			if dbp.castGlow_enable and unit and not UnitIsUnit("target", unit) and UnitIsUnit(unit .. "target", "player") then
-				Virtual.RBP_castGlowHostile = UnitCanAttack("player", unit)
-				Virtual.RBP_castGlow:Show()
-				UpdateCastGlow(Virtual)
-			end
-			if dbp.castBar_showSpark then
-				Virtual.RBP_castSpark:Hide()
-				Virtual.RBP_castBarInitSpark = true
-			end
-			if dbp.castBar_progressiveTexCrop then
-				Virtual.RBP_castBarTexCrop = true
-			end
+			InitCastBarRegions()
 		else
 			Virtual.RBP_castBarIsShown = nil
 			castBar:Hide()
@@ -998,6 +1004,7 @@ local function HookCastBarScripts(Virtual)
 		end
 	end)
 	castBar:HookScript("OnShow", function(self)
+		castBarBg:Show()
 		maxCastVal = nil
 		castText:SetAlpha(1)
 		castText:SetText("")
@@ -1014,7 +1021,9 @@ local function HookCastBarScripts(Virtual)
 		Virtual.RBP_ogShieldCastBarBorderIsShown = Virtual.RBP_ogShieldCastBarBorder:IsShown()
 		delayedCastBarOnShow:Show()
 	end)
-	castBar:HookScript("OnHide", function(self)
+	local function CastBarOnHide()
+		castBarBg:Hide()
+		castSpark:Hide()
 		delayedCastBarOnShow:Hide()
 		castTimerText:Hide()
 		Virtual.RBP_castBarIsShown = nil
@@ -1039,35 +1048,39 @@ local function HookCastBarScripts(Virtual)
 			castText:SetAlpha(1)
 			castText:SetText("")
 		end
-	end)
+	end
+	castBar:HookScript("OnHide", CastBarOnHide)
+	local function SetCastBarResult(remaining)
+		local dbp = RBP.dbp
+		channelingCompleted = nil
+		castingFailed = nil
+		if Virtual.RBP_channelingFlag == 1 then
+			local tex, color = GetCastBarSkin(Virtual)
+			castBarTexFull:SetTexture(RBP.LSM:Fetch("statusbar", tex))
+			if remaining < dbp.castBar_completionTol then
+				castBarTexFull:SetVertexColor(0, 0, 0, 0.5)
+				channelingCompleted = true
+			else
+				castBarTexFull:SetVertexColor(unpack(color))
+			end
+		elseif remaining < dbp.castBar_completionTol then
+			castBarTexFull:SetTexture(RBP.LSM:Fetch("statusbar", dbp.castBar_completedTex))
+			castBarTexFull:SetVertexColor(unpack(dbp.castBar_completedColor))
+		else
+			castBarTexFull:SetTexture(RBP.LSM:Fetch("statusbar", dbp.castBar_failedTex))
+			castBarTexFull:SetVertexColor(unpack(dbp.castBar_failedColor))
+			castingFailed = true
+			if castText:GetText() then
+				castText:SetText(L["Failed"])
+			end
+		end
+	end
 	castBar:HookScript("OnValueChanged", function(self, val)
 		local pushed
 		if val < 0.002 then
 			if RBP.dbp.castBar_forcedFading and currCastVal and maxCastVal and not lastOVC then
 				lastOVC = true
-				channelingCompleted = nil
-				castingFailed = nil
-				local dbp = RBP.dbp
-				if Virtual.RBP_channelingFlag == 1 then
-					local tex, color = GetCastBarSkin(Virtual)
-					castBarTexFull:SetTexture(RBP.LSM:Fetch("statusbar", tex))
-					if currCastVal < dbp.castBar_completionTol then
-						castBarTexFull:SetVertexColor(0, 0, 0, 0.5)
-						channelingCompleted = true
-					else
-						castBarTexFull:SetVertexColor(unpack(color))
-					end
-				elseif maxCastVal - currCastVal < dbp.castBar_completionTol then
-					castBarTexFull:SetTexture(RBP.LSM:Fetch("statusbar", dbp.castBar_completedTex))
-					castBarTexFull:SetVertexColor(unpack(dbp.castBar_completedColor))
-				else
-					castBarTexFull:SetTexture(RBP.LSM:Fetch("statusbar", dbp.castBar_failedTex))
-					castBarTexFull:SetVertexColor(unpack(dbp.castBar_failedColor))
-					castingFailed = true
-					if castText:GetText() then
-						castText:SetText(L["Failed"])
-					end
-				end
+				SetCastBarResult(Virtual.RBP_channelingFlag == 1 and currCastVal or maxCastVal - currCastVal)
 			end
 		else
 			if not firstCastVal then
@@ -2629,6 +2642,8 @@ end
 local function ResetRefinedPlate(Virtual)
 	local Plate = Virtual.RealPlate
 	Virtual:Hide()
+	Virtual.RBP_castBarBg:Hide()
+	Virtual.RBP_castSpark:Hide()
 	Virtual.RBP_localScale = RBP.dbp.globalScale
 	Virtual.RBP_levelIdx = nil
 	Virtual.RBP_dynamicScale = nil
@@ -3165,7 +3180,7 @@ function RBP:UpdateAllCastBars()
 		else
 			Virtual.RBP_castTimerText:Hide()
 		end
-		if dbp.castBar_showSpark then
+		if dbp.castBar_showSpark and Virtual.RBP_castBarIsShown then
 			Virtual.RBP_castSpark:Show()
 		else
 			Virtual.RBP_castSpark:Hide()
