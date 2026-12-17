@@ -378,6 +378,7 @@ L["Glow"] = true
 L["Hostile Color"] = true
 L["Friendly Color"] = true
 L["Adds a glowing border around the cast bar when a non-targeted unit starts casting while targeting you."] = true
+L["Adds a glowing border around the cast bar when a non-targeted unit starts casting while targeting you. Only works in arenas."] = true
 L["Fading"] = true
 L["Forces ended casts to fade out smoothly instead of disappearing instantly."] = true
 L["Completion Tolerance"] = true

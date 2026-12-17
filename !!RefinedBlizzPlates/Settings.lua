@@ -2291,21 +2291,26 @@ RBP.MainOptionTable = {
 						RBP:UpdateAllCastBars()
 					end,
 				},
-				lineBreak10 = {order = 31, type = "description", name = "", hidden = function() return not RBP.hasNontargetCastBars end},
+				lineBreak10 = {order = 31, type = "description", name = "", hidden = function() return RBP.hasModernEngine and not RBP.hasNontargetCastBars end},
 				castGlow_header = {
 					order = 32,
 					type = "header",
 					name = L["Glow"],
-					hidden = function() return not RBP.hasNontargetCastBars end,
+					hidden = function() return RBP.hasModernEngine and not RBP.hasNontargetCastBars end,
 				},
-				lineBreak11 = {order = 33, type = "description", name = "", hidden = function() return not RBP.hasNontargetCastBars end},
+				lineBreak11 = {order = 33, type = "description", name = "", hidden = function() return RBP.hasModernEngine and not RBP.hasNontargetCastBars end},
 				castGlow_enable = {
 					order = 34,
 					type = "toggle",
 					name = L["Enable"],
-					desc = L["Adds a glowing border around the cast bar when a non-targeted unit starts casting while targeting you."],
-					disabled = function() return GetCVar("nameplateCastBars") == "0" end,
-					hidden = function() return not RBP.hasNontargetCastBars end,
+					desc = function()
+						if RBP.hasModernEngine then
+							return L["Adds a glowing border around the cast bar when a non-targeted unit starts casting while targeting you."]
+						end
+						return L["Adds a glowing border around the cast bar when a non-targeted unit starts casting while targeting you. Only works in arenas."]
+					end,
+					disabled = function() return RBP.hasNontargetCastBars and GetCVar("nameplateCastBars") == "0" end,
+					hidden = function() return RBP.hasModernEngine and not RBP.hasNontargetCastBars end,
 				},
 				castGlow_hostileColor = {
 					order = 35,
@@ -2319,8 +2324,8 @@ RBP.MainOptionTable = {
 						RBP.dbp[info[#info]] = {r, g, b}
 						RBP:UpdateAllCastBars()
 					end,
-					disabled = function() return not RBP.dbp.castGlow_enable or GetCVar("nameplateCastBars") == "0" end,
-					hidden = function() return not RBP.hasNontargetCastBars end,
+					disabled = function() return not RBP.dbp.castGlow_enable or (RBP.hasNontargetCastBars and GetCVar("nameplateCastBars") == "0") end,
+					hidden = function() return RBP.hasModernEngine and not RBP.hasNontargetCastBars end,
 				},
 				castGlow_friendlyColor = {
 					order = 36,
@@ -2334,8 +2339,8 @@ RBP.MainOptionTable = {
 						RBP.dbp[info[#info]] = {r, g, b}
 						RBP:UpdateAllCastBars()
 					end,
-					disabled = function() return not RBP.dbp.castGlow_enable or GetCVar("nameplateCastBars") == "0" end,
-					hidden = function() return not RBP.hasNontargetCastBars end,
+					disabled = function() return not RBP.dbp.castGlow_enable or (RBP.hasNontargetCastBars and GetCVar("nameplateCastBars") == "0") end,
+					hidden = function() return RBP.hasModernEngine and not RBP.hasNontargetCastBars end,
 				},
 				lineBreak12 = {order = 37, type = "description", name = ""},
 				castBar_fadingHeader = {

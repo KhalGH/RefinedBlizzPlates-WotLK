@@ -15,6 +15,7 @@ local EventHandler = RBP.EventHandler
 local VirtualPlates = RBP.VirtualPlates
 local PlatesVisible = RBP.PlatesVisible
 local PlateOverrides = RBP.PlateOverrides
+local PlateByUnitToken = RBP.PlateByUnitToken
 local SetupRefinedPlate = RBP.SetupRefinedPlate
 local ForceLevelHide = RBP.ForceLevelHide
 local CheckLDWZoneIndoors = RBP.CheckLDWZoneIndoors
@@ -32,6 +33,7 @@ local UpdateRaidIcon = RBP.UpdateRaidIcon
 local UpdateComboPoints = RBP.UpdateComboPoints
 local PlateOnShow = RBP.PlateOnShow
 local PlateOnHide = RBP.PlateOnHide
+local CheckArenaCastBar = RBP.CheckArenaCastBar
 
 -- Backup of native frame methods
 local WorldFrame_GetChildren = WorldFrame.GetChildren
@@ -337,6 +339,9 @@ function EventHandler:PLAYER_REGEN_DISABLED()
 end
 
 function EventHandler:PLAYER_TARGET_CHANGED()
+	if RBP.targetedPlate then
+		CheckArenaCastBar(RBP.targetedPlate.VirtualPlate)
+	end
 	RBP.hasTarget = UnitExists("target") == 1
 	if RBP.hasModernEngine then
 		RBP.targetedPlate = C_NamePlate.GetNamePlateForUnit("target")
@@ -356,7 +361,7 @@ function EventHandler:PLAYER_ENTERING_WORLD()
 	if instanceType == "arena" then
 		UpdateArenaInfo()
 	end
-	if RBP.dbp.LDWfix and instanceType == "raid" then
+	if RBP.dbp.LDWfix and (instanceType == "raid" or RBP.inICC) then
 		RBP:CheckLDWZone()
 	end
 end
@@ -364,6 +369,13 @@ end
 function EventHandler:PARTY_MEMBERS_CHANGED()
 	UpdateGroupInfo()
 	RefreshGroupVisuals()
+end
+
+function EventHandler:UNIT_PET(event, unit)
+	if RBP.inArena and (unit == "player" or unit:match("^party%d$")) then
+		UpdateGroupInfo()
+		RefreshGroupVisuals()
+	end
 end
 
 function EventHandler:PLAYER_PVP_RANK_CHANGED()
@@ -409,6 +421,26 @@ end
 
 EventHandler.UNIT_SPELLCAST_NOT_INTERRUPTIBLE = EventHandler.UNIT_SPELLCAST_INTERRUPTIBLE
 
+function EventHandler:UNIT_SPELLCAST_START(event, unit)
+	local Virtual = PlateByUnitToken[unit]
+	if Virtual then
+		CheckArenaCastBar(Virtual)
+	end
+end
+
+EventHandler.UNIT_SPELLCAST_CHANNEL_START = EventHandler.UNIT_SPELLCAST_START
+
+function EventHandler:UNIT_SPELLCAST_STOP(event, unit)
+	local Virtual = PlateByUnitToken[unit]
+	if Virtual and Virtual.RBP_arenaCastBar:IsShown() then
+		Virtual.RBP_UpdateArenaCastBar()
+	end
+end
+
+EventHandler.UNIT_SPELLCAST_CHANNEL_STOP = EventHandler.UNIT_SPELLCAST_STOP
+EventHandler.UNIT_SPELLCAST_DELAYED = EventHandler.UNIT_SPELLCAST_STOP
+EventHandler.UNIT_SPELLCAST_CHANNEL_UPDATE = EventHandler.UNIT_SPELLCAST_STOP
+
 function EventHandler:UNIT_COMBO_POINTS(event, unit)
 	if unit == "player" and RBP.dbp.comboPoints_enable then
 		UpdateComboPoints()
@@ -451,6 +483,7 @@ EventHandler:RegisterEvent("PLAYER_REGEN_ENABLED")
 EventHandler:RegisterEvent("PLAYER_TARGET_CHANGED")
 EventHandler:RegisterEvent("PLAYER_ENTERING_WORLD")
 EventHandler:RegisterEvent("PARTY_MEMBERS_CHANGED")
+EventHandler:RegisterEvent("UNIT_PET")
 EventHandler:RegisterEvent("PLAYER_PVP_RANK_CHANGED")
 EventHandler:RegisterEvent("PLAYER_LEVEL_UP")
 EventHandler:RegisterEvent("ARENA_OPPONENT_UPDATE")
@@ -469,4 +502,11 @@ if RBP.hasModernEngine then
 	if RBP.hasLegacyStacking then
 		EventHandler:RegisterEvent("NAME_PLATE_OWNER_CHANGED")
 	end
+else
+	EventHandler:RegisterEvent("UNIT_SPELLCAST_START")
+	EventHandler:RegisterEvent("UNIT_SPELLCAST_CHANNEL_START")
+	EventHandler:RegisterEvent("UNIT_SPELLCAST_DELAYED")
+	EventHandler:RegisterEvent("UNIT_SPELLCAST_CHANNEL_UPDATE")
+	EventHandler:RegisterEvent("UNIT_SPELLCAST_STOP")
+	EventHandler:RegisterEvent("UNIT_SPELLCAST_CHANNEL_STOP")
 end

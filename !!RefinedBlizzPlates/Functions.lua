@@ -6,8 +6,8 @@ local hasLegacyStacking = RBP.hasLegacyStacking
 local hasModernStacking = RBP.hasModernStacking
 
 ----------------------------- API -----------------------------
-local pairs, ipairs, unpack, tonumber, tostring, select, next, math_exp, math_floor, math_abs, string_format, string_char, string_sub, table_insert, GetCVar, sort, wipe, WorldFrame, CreateFrame, UnitCastingInfo, UnitChannelInfo, UnitName, UnitClass, UnitIsUnit, UnitCanAttack, GetNumArenaOpponents, GetNumPartyMembers, GetNumRaidMembers, GetRaidRosterInfo, ToggleFrame, C_NamePlate =
-      pairs, ipairs, unpack, tonumber, tostring, select, next, math.exp, math.floor, math.abs, string.format, string.char, string.sub, table.insert, GetCVar, sort, wipe, WorldFrame, CreateFrame, UnitCastingInfo, UnitChannelInfo, UnitName, UnitClass, UnitIsUnit, UnitCanAttack, GetNumArenaOpponents, GetNumPartyMembers, GetNumRaidMembers, GetRaidRosterInfo, ToggleFrame, C_NamePlate
+local pairs, ipairs, unpack, tonumber, tostring, select, next, math_exp, math_floor, math_abs, string_format, string_char, string_sub, table_insert, GetCVar, sort, wipe, WorldFrame, CreateFrame, UnitCastingInfo, UnitChannelInfo, UnitName, UnitClass, UnitIsUnit, UnitCanAttack, ToggleFrame, C_NamePlate =
+      pairs, ipairs, unpack, tonumber, tostring, select, next, math.exp, math.floor, math.abs, string.format, string.char, string.sub, table.insert, GetCVar, sort, wipe, WorldFrame, CreateFrame, UnitCastingInfo, UnitChannelInfo, UnitName, UnitClass, UnitIsUnit, UnitCanAttack, ToggleFrame, C_NamePlate
 
 ------------------------- Core Variables -------------------------
 local VirtualPlates = {}      	-- Storage table: Virtual nameplate frames
@@ -16,6 +16,9 @@ local PlateOverrides = {}	 	-- Storage table: [MethodName] = override function f
 local ClassByFriendName = {}  	-- Storage table: maps friendly player names (party/raid) to their class
 local ArenaID = {}            	-- Storage table: maps arena names to their ID number
 local PartyID = {}           	-- Storage table: maps party names to their ID number
+local ArenaPetToken = {}
+local PartyPetToken = {}
+local PlateByUnitToken = {}
 local StackablePlates = {}    	-- Storage table: Plates filtered for improved stacking
 local StackableList = {}		-- Storage table: StackablePlates entries packed in a dense array for fast iteration
 local StackableCount = 0		-- Number of entries in StackableList
@@ -694,6 +697,8 @@ local function UpdateCastBarSkin(Virtual)
 	local tex, color = GetCastBarSkin(Virtual)
 	Virtual.RBP_castBarTex:SetTexture(RBP.LSM:Fetch("statusbar", tex))
 	Virtual.RBP_castBarTex:SetVertexColor(unpack(color))
+	Virtual.RBP_arenaCastBarTex:SetTexture(RBP.LSM:Fetch("statusbar", tex))
+	Virtual.RBP_arenaCastBarTex:SetVertexColor(unpack(color))
 	if RBP.castStyleKey ~= "Clean" then
 		Virtual.RBP_castBarBorder:SetVertexColor(unpack(Virtual.RBP_channelingFlag == 1 and dbp.castBar_channelingBorderColor or dbp.castBar_borderColor))
 	end
@@ -862,6 +867,23 @@ local function SetupCastBarTexFull(Virtual)
 	Virtual.RBP_castBarTexFull:Hide()
 end
 
+local function SetupArenaCastBar(Virtual)
+	if Virtual.RBP_arenaCastBar then return end
+	Virtual.RBP_arenaCastBar = CreateFrame("StatusBar", nil, Virtual)
+	Virtual.RBP_arenaCastBar:SetAllPoints(Virtual.RBP_castBar)
+	Virtual.RBP_arenaCastBar:SetStatusBarTexture(RBP.LSM:Fetch("statusbar", RBP.dbp.castBar_Tex))
+	Virtual.RBP_arenaCastBarTex = Virtual.RBP_arenaCastBar:GetStatusBarTexture()
+	Virtual.RBP_arenaCastBarTex:SetDrawLayer("BORDER")
+	Virtual.RBP_arenaCastBar:Hide()
+end
+
+local function CheckArenaCastBar(Virtual)
+	local unit = Virtual.RBP_unitToken
+	if hasModernEngine or not unit or Virtual.RBP_isBarlessPlate or Virtual.RBP_castBar:IsShown() then return end
+	if GetCVar("showVKeyCastbar") ~= "1" or not (UnitCastingInfo(unit) or UnitChannelInfo(unit)) then return end
+	Virtual.RBP_arenaCastBar:Show()
+end
+
 local function UpdateCastBarSize(Virtual)
 	local dbp, style, scale = RBP.dbp, RBP.castStyle, RBP.NP_SCALE
 	Virtual.RBP_castBar:SetSize(style.castBarW * scale, style.castBarH * scale)
@@ -898,7 +920,9 @@ local function HookCastBarScripts(Virtual)
 	local castBarTexFull = Virtual.RBP_castBarTexFull
 	local castText = Virtual.RBP_castText
 	local castTimerText = Virtual.RBP_castTimerText
-	local firstCastVal, secondCastVal, currCastVal, maxCastVal, lastOVC, channelingCompleted, castingFailed, alpha, lastTimerTenths, texCropped, castDelta, anchorCheckPending
+	local arenaCastBar = Virtual.RBP_arenaCastBar
+	local arenaCastBarTex = Virtual.RBP_arenaCastBarTex
+	local firstCastVal, secondCastVal, currCastVal, maxCastVal, lastOVC, channelingCompleted, castingFailed, alpha, lastTimerTenths, texCropped, castDelta, anchorCheckPending, arenaCastName, arenaCastVal, arenaTexCropped
 	local function InitCastBarRegions()
 		local dbp = RBP.dbp
 		Virtual.RBP_castBarIsShown = true
@@ -1004,7 +1028,9 @@ local function HookCastBarScripts(Virtual)
 		end
 	end)
 	castBar:HookScript("OnShow", function(self)
+		arenaCastBar:Hide()
 		castBarBg:Show()
+		castSpark:SetPoint("CENTER", castBarTex, "RIGHT")
 		maxCastVal = nil
 		castText:SetAlpha(1)
 		castText:SetText("")
@@ -1039,6 +1065,7 @@ local function HookCastBarScripts(Virtual)
 		castDelta = nil
 		anchorCheckPending = nil
 		lastOVC = nil
+		arenaCastName = nil
 		if RBP.dbp.castBar_forcedFading then
 			delayedCastBarOnHide:Show()
 		else
@@ -1076,8 +1103,9 @@ local function HookCastBarScripts(Virtual)
 		end
 	end
 	castBar:HookScript("OnValueChanged", function(self, val)
+		if arenaCastName then return end
 		local pushed
-		if val < 0.002 then
+		if val < 0.002 and (Virtual.RBP_channelingFlag == 1 or select(2, self:GetMinMaxValues()) == 0) then
 			if RBP.dbp.castBar_forcedFading and currCastVal and maxCastVal and not lastOVC then
 				lastOVC = true
 				SetCastBarResult(Virtual.RBP_channelingFlag == 1 and currCastVal or maxCastVal - currCastVal)
@@ -1128,7 +1156,7 @@ local function HookCastBarScripts(Virtual)
 				end
 				local remaining = Virtual.RBP_channelingFlag == 1 and val or max - val
 				local tenths = math_floor(remaining * 10 + 0.5)
-				local checkAnchor = pushed or anchorCheckPending
+				local checkAnchor = pushed or anchorCheckPending or (hasModernEngine and Virtual.RBP_isTarget)
 				anchorCheckPending = pushed
 				if lastTimerTenths ~= tenths then
 					lastTimerTenths = tenths
@@ -1154,6 +1182,80 @@ local function HookCastBarScripts(Virtual)
 			end
 		end
 	end)
+	local function ArenaCastBarOnUpdate(self, elapsed)
+		arenaCastVal = Virtual.RBP_channelingFlag == 1 and arenaCastVal - elapsed or arenaCastVal + elapsed
+		local val = arenaCastVal
+		if val < 0 then val = 0 elseif val > maxCastVal then val = maxCastVal end
+		self:SetValue(val)
+		if Virtual.RBP_castBarTexCrop then
+			arenaCastBarTex:SetTexCoord(0, val / maxCastVal, 0, 1)
+			arenaTexCropped = true
+		elseif arenaTexCropped then
+			arenaCastBarTex:SetTexCoord(0, 1, 0, 1)
+			arenaTexCropped = nil
+		end
+		local remaining = Virtual.RBP_channelingFlag == 1 and val or maxCastVal - val
+		local tenths = math_floor(remaining * 10 + 0.5)
+		if lastTimerTenths ~= tenths then
+			lastTimerTenths = tenths
+			if castTimerText:IsShown() then
+				castTimerText:SetFormattedText("%.1f", remaining)
+			end
+		end
+	end
+	local function UpdateArenaCastBar()
+		local unit = Virtual.RBP_unitToken
+		local name, _, _, texture, startTime, endTime, _, _, notInterruptible = UnitCastingInfo(unit)
+		local channelingFlag = 0
+		if not name then
+			name, _, _, texture, startTime, endTime, _, notInterruptible = UnitChannelInfo(unit)
+			channelingFlag = 1
+		end
+		if not name then
+			if RBP.dbp.castBar_forcedFading and arenaCastName then
+				SetCastBarResult(Virtual.RBP_channelingFlag == 1 and arenaCastVal or maxCastVal - arenaCastVal)
+			end
+			spellIcon:Hide()
+			arenaCastBar:Hide()
+			return
+		end
+		if name ~= arenaCastName then
+			arenaCastName = name
+			Virtual.RBP_channelingFlag = channelingFlag
+			Virtual.RBP_ogShieldCastBarBorderIsShown = notInterruptible
+			spellIcon:SetTexture(texture)
+			spellIcon:SetAlpha(1)
+			spellIcon:Show()
+			Virtual.RBP_castGlow:Hide()
+			InitCastBarRegions()
+			if Virtual.RBP_castBarInitSpark then
+				Virtual.RBP_castBarInitSpark = nil
+				castSpark:Show()
+			end
+		end
+		maxCastVal = (endTime - startTime) / 1000
+		arenaCastVal = channelingFlag == 1 and endTime / 1000 - GetTime() or GetTime() - startTime / 1000
+		arenaCastBar:SetMinMaxValues(0, maxCastVal)
+		ArenaCastBarOnUpdate(arenaCastBar, 0)
+	end
+	Virtual.RBP_UpdateArenaCastBar = UpdateArenaCastBar
+	arenaCastBar:SetScript("OnShow", function(self)
+		delayedCastBarOnHide:Hide()
+		castBarBg:Show()
+		castSpark:SetPoint("CENTER", arenaCastBarTex, "RIGHT")
+		castText:SetAlpha(1)
+		lastTimerTenths = nil
+		if castBarRegionsFadeOut:IsShown() then
+			castBarRegionsFadeOut:Hide()
+			castBarRegionsFadeOut.elapsed = 0
+			castBarTexFull:Hide()
+			castBarTexFull:SetAlpha(1)
+			spellIcon:SetAlpha(1)
+		end
+		UpdateArenaCastBar()
+	end)
+	arenaCastBar:SetScript("OnUpdate", ArenaCastBarOnUpdate)
+	arenaCastBar:SetScript("OnHide", CastBarOnHide)
 end
 
 local function SetupBossIcon(Virtual)
@@ -1857,6 +1959,7 @@ local function SetupDelayedUpdater(Virtual)
 		DelayedUpdate(Virtual, true)
 		if Virtual.RBP_isShown then
 			ResolveMouseoverHighlight(Virtual, UnitName("mouseover"))
+			CheckArenaCastBar(Virtual)
 		end
 		if RBP.hasComboPoints and RBP.dbp.comboPoints_enable then
 			CheckPlateComboPoints(Virtual)
@@ -1932,6 +2035,7 @@ local function SetupRefinedPlate(Virtual)
 	SetupCastGlow(Virtual)
 	UpdateCastBarArt(Virtual)
 	SetupCastBarTexFull(Virtual)
+	SetupArenaCastBar(Virtual)
 	HookCastBarScripts(Virtual)
 	SetupBossIcon(Virtual)
 	SetupRaidTargetIcon(Virtual)
@@ -2034,37 +2138,57 @@ local function CheckDominateMind()
     end
 end
 
-local function UpdateGroupInfo()
-	wipe(ClassByFriendName)
-	wipe(PartyID)
-	local partyID, name, class, _
-	for i = 1 , GetNumPartyMembers() do
-		partyID = "party" .. i
-		name = UnitName(partyID)
-		_, class = UnitClass(partyID)
-		if name and class then
-			name = name:match("([^%-]+).*") -- remove realm suffix
-			PartyID[name] = tostring(i)
-			ClassByFriendName[name] = class
-		end
-	end
-	for i = 1 , GetNumRaidMembers() do
-		name, _, _, _, _, class = GetRaidRosterInfo(i)
-		if name and class then
-			name = name:match("([^%-]+).*") -- remove realm suffix
-			if not ClassByFriendName[name] then
+local UpdateGroupInfo, UpdateArenaInfo
+do
+	local GetNumPartyMembers, GetNumRaidMembers, GetRaidRosterInfo, GetNumArenaOpponents =
+	      GetNumPartyMembers, GetNumRaidMembers, GetRaidRosterInfo, GetNumArenaOpponents
+
+	function UpdateGroupInfo()
+		wipe(ClassByFriendName)
+		wipe(PartyID)
+		wipe(PartyPetToken)
+		local partyID, name, class, _
+		for i = 1 , GetNumPartyMembers() do
+			partyID = "party" .. i
+			name = UnitName(partyID)
+			_, class = UnitClass(partyID)
+			if name and class then
+				name = name:match("([^%-]+).*") -- remove realm suffix
+				PartyID[name] = tostring(i)
 				ClassByFriendName[name] = class
+			end
+			name = UnitName("partypet" .. i)
+			if name then
+				PartyPetToken[name] = PartyPetToken[name] == nil and "partypet" .. i
+			end
+		end
+		name = UnitName("pet")
+		if name then
+			PartyPetToken[name] = PartyPetToken[name] == nil and "pet"
+		end
+		for i = 1 , GetNumRaidMembers() do
+			name, _, _, _, _, class = GetRaidRosterInfo(i)
+			if name and class then
+				name = name:match("([^%-]+).*") -- remove realm suffix
+				if not ClassByFriendName[name] then
+					ClassByFriendName[name] = class
+				end
 			end
 		end
 	end
-end
 
-local function UpdateArenaInfo()
-	wipe(ArenaID)
-	for i = 1, GetNumArenaOpponents() do
-		local arenaName = UnitName("arena" .. i)
-		if arenaName then
-			ArenaID[arenaName] = tostring(i)
+	function UpdateArenaInfo()
+		wipe(ArenaID)
+		wipe(ArenaPetToken)
+		for i = 1, GetNumArenaOpponents() do
+			local arenaName = UnitName("arena" .. i)
+			if arenaName then
+				ArenaID[arenaName] = tostring(i)
+			end
+			local petName = UnitName("arenapet" .. i)
+			if petName then
+				ArenaPetToken[petName] = ArenaPetToken[petName] == nil and "arenapet" .. i
+			end
 		end
 	end
 end
@@ -2341,6 +2465,7 @@ local function RefreshFrameLevels(Virtual)
 	SyncFrameLevel(Virtual.RBP_healthBar, base)
 	SyncFrameLevel(Virtual.RBP_classIconFrame, base + 1)
 	SyncFrameLevel(Virtual.RBP_castBar, base)
+	SyncFrameLevel(Virtual.RBP_arenaCastBar, base)
 	SyncFrameLevel(Virtual.RBP_regionsWrapper, base)
 	SyncFrameLevel(Virtual.RBP_totemPlate, base)
 	SyncFrameLevel(Virtual.RBP_barlessPlate, base + 1)
@@ -2558,6 +2683,7 @@ local function UpdateRefinedPlate(Virtual)
 						end
 						if partyID then
 							Virtual.RBP_unitToken = "party" .. partyID
+							PlateByUnitToken[Virtual.RBP_unitToken] = Virtual
 							if dbp.PartyIDText_show then
 								ArenaIDText:SetTextColor(unpack(dbp.PartyIDText_color))
 								ArenaIDText:SetText(partyID)
@@ -2578,6 +2704,7 @@ local function UpdateRefinedPlate(Virtual)
 						end
 						if arenaID then
 							Virtual.RBP_unitToken = "arena" .. arenaID
+							PlateByUnitToken[Virtual.RBP_unitToken] = Virtual
 							if dbp.ArenaIDText_show then
 								ArenaIDText:SetTextColor(unpack(dbp.ArenaIDText_color))
 								ArenaIDText:SetText(arenaID)
@@ -2603,6 +2730,20 @@ local function UpdateRefinedPlate(Virtual)
 					Virtual.RBP_lowHpColoring = dbp.lowHpColor_FriendlyNPCs
 				else
 					Virtual.RBP_lowHpColoring = dbp.lowHpColor_EnemyNPCs
+				end
+				if RBP.inArena and not hasModernEngine then
+					local petToken
+					if Virtual.RBP_isFriendly then
+						UpdateGroupInfo()
+						petToken = PartyPetToken[name]
+					else
+						UpdateArenaInfo()
+						petToken = ArenaPetToken[name]
+					end
+					if petToken then
+						Virtual.RBP_unitToken = petToken
+						PlateByUnitToken[petToken] = Virtual
+					end
 				end
 				if dbp.enableAggroColoring and not RBP.inPvPInstance and (RBP.inPvEInstance or not dbp.disableAggroOpenworld) then
 					Virtual.RBP_threatGlow:SetTexture(nil)
@@ -2644,6 +2785,10 @@ local function ResetRefinedPlate(Virtual)
 	Virtual:Hide()
 	Virtual.RBP_castBarBg:Hide()
 	Virtual.RBP_castSpark:Hide()
+	if Virtual.RBP_arenaCastBar:IsShown() then
+		Virtual.RBP_arenaCastBar:Hide()
+		Virtual.RBP_spellIcon:Hide()
+	end
 	Virtual.RBP_localScale = RBP.dbp.globalScale
 	Virtual.RBP_levelIdx = nil
 	Virtual.RBP_dynamicScale = nil
@@ -2671,7 +2816,12 @@ local function ResetRefinedPlate(Virtual)
 	Virtual.RBP_aggroColoring = nil
 	Virtual.RBP_lowHp = nil
 	Virtual.RBP_customColor = nil
-	Virtual.RBP_unitToken = nil
+	if Virtual.RBP_unitToken then
+		if PlateByUnitToken[Virtual.RBP_unitToken] == Virtual then
+			PlateByUnitToken[Virtual.RBP_unitToken] = nil
+		end
+		Virtual.RBP_unitToken = nil
+	end
 	Virtual.RBP_totemPlateIsShown = nil
 	if Virtual.RBP_totemPlate then
 		Virtual.RBP_totemPlate:Hide()
@@ -2889,20 +3039,49 @@ end
 
 local function RefreshGroupVisuals()
 	for _, Virtual in pairs(PlatesVisible) do
-		UpdateClassColor(Virtual)
-		UpdateClassIcon(Virtual)
-		if Virtual.RBP_isBarlessPlate then
-			UpdateBarlessPlate(Virtual)
+		local unitToken = Virtual.RBP_unitToken
+		if RBP.inArena and Virtual.RBP_isFriendly then
+			local name = Virtual.RBP_nameString
+			if Virtual.RBP_classKey == "FRIENDLY_PLAYER" then
+				unitToken = PartyID[name] and "party" .. PartyID[name]
+			elseif not hasModernEngine then
+				unitToken = PartyPetToken[name] or nil
+			end
 		end
-		UpdateHealthTextValue(Virtual.RBP_healthBar)
-		UpdateHealthBarColor(Virtual)
+		if unitToken ~= Virtual.RBP_unitToken then
+			ResetRefinedPlate(Virtual)
+			UpdateRefinedPlate(Virtual)
+			UpdateRefinedPlateDelayed(Virtual)
+			if not RBP.inCombat then
+				UpdateClickboxOutOfCombat(Virtual)
+			end
+			CheckArenaCastBar(Virtual)
+		else
+			UpdateClassColor(Virtual)
+			UpdateClassIcon(Virtual)
+			if Virtual.RBP_isBarlessPlate then
+				UpdateBarlessPlate(Virtual)
+			end
+			UpdateHealthTextValue(Virtual.RBP_healthBar)
+			UpdateHealthBarColor(Virtual)
+		end
 	end
 end
 
 local function CheckCastBarInterruptibility()
 	for _, Virtual in pairs(PlatesVisible) do
 		if Virtual.RBP_castBarIsShown then
-			local shielded = Virtual.RBP_ogShieldCastBarBorder:IsShown()
+			local shielded
+			if Virtual.RBP_arenaCastBar:IsShown() then
+				local unit = Virtual.RBP_unitToken
+				local name, _, _, _, _, _, _, _, notInterruptible = UnitCastingInfo(unit)
+				if not name then
+					_, _, _, _, _, _, _, notInterruptible = UnitChannelInfo(unit)
+				end
+				shielded = notInterruptible
+			else
+				shielded = Virtual.RBP_ogShieldCastBarBorder:IsShown()
+			end
 			if shielded ~= Virtual.RBP_ogShieldCastBarBorderIsShown then
 				Virtual.RBP_ogShieldCastBarBorderIsShown = shielded
 				UpdateCastBarVisuals(Virtual)
@@ -3352,6 +3531,7 @@ RBP.EventHandler = EventHandler
 RBP.VirtualPlates = VirtualPlates
 RBP.PlatesVisible = PlatesVisible
 RBP.PlateOverrides = PlateOverrides
+RBP.PlateByUnitToken = PlateByUnitToken
 RBP.SetupRefinedPlate = SetupRefinedPlate
 RBP.ForceLevelHide = ForceLevelHide
 RBP.CheckLDWZoneIndoors = CheckLDWZoneIndoors
@@ -3369,3 +3549,4 @@ RBP.UpdateRaidIcon = UpdateRaidIcon
 RBP.UpdateComboPoints = UpdateComboPoints
 RBP.PlateOnShow = PlateOnShow
 RBP.PlateOnHide = PlateOnHide
+RBP.CheckArenaCastBar = CheckArenaCastBar
