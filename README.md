@@ -10,6 +10,8 @@ Built around the default nameplates, enhancing them with visual refinements, use
 - Custom glow for target and mouseover nameplates.
 - Optional class icons in PvE or PvP instances.
 - Optional arenaID and partyID text in arenas.
+- Cast bars on non-target nameplates in arenas.
+- Optional cast glow in arenas when a non-target unit is casting at you.
 - Optional combo points widget for Rogues and Druids.
 - Integrated TotemPlates with settings for each totem type.
 - Blacklist system for hiding specific nameplates or replacing them with icons.
@@ -65,7 +67,7 @@ Built around the default nameplates, enhancing them with visual refinements, use
 </details>
 
 ## Installation  
-1. [Download](https://github.com/KhalGH/RefinedBlizzPlates-WotLK/releases/download/v1.14.2/RefinedBlizzPlates-v1.14.2.zip) the addon
+1. [Download](https://github.com/KhalGH/RefinedBlizzPlates-WotLK/releases/download/v1.15.0/RefinedBlizzPlates-v1.15.0.zip) the addon
 2. Extract the **!!RefinedBlizzPlates** folder into `World of Warcraft/Interface/AddOns/`.
 3. Restart the game and enable the addon.  
 
@@ -78,6 +80,6 @@ The addon supports features from certain client modifications that are popular i
 **Disclaimer**: Some servers may have specific rules regarding the use of client modifications. Please check your server's policy to ensure they are allowed before using them.
 
 ## Information  
-- **Addon Version:** 1.14.2  
+- **Addon Version:** 1.15.0  
 - **Game Version:** 3.3.5a (WotLK)  
 - **Author:** Khal  
