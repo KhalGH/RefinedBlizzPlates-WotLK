@@ -1,6 +1,6 @@
 # RefinedBlizzPlates-WotLK
 **RefinedBlizzPlates** is a lightweight nameplate addon for WoW 3.3.5a.  
-Built around the default nameplates, enhancing them with visual refinements, useful features and alternative styles.
+Built around the default nameplates, enhancing their look and adding useful features.
 
 ## Features  
 - Four selectable nameplate styles: Classic, Refined, Clean and Modern.
@@ -67,7 +67,7 @@ Built around the default nameplates, enhancing them with visual refinements, use
 </details>
 
 ## Installation  
-1. [Download](https://github.com/KhalGH/RefinedBlizzPlates-WotLK/releases/download/v1.15.0/RefinedBlizzPlates-v1.15.0.zip) the addon
+1. [Download](https://github.com/KhalGH/RefinedBlizzPlates-WotLK/releases/download/v1.15.1/RefinedBlizzPlates-v1.15.1.zip) the addon
 2. Extract the **!!RefinedBlizzPlates** folder into `World of Warcraft/Interface/AddOns/`.
 3. Restart the game and enable the addon.  
 
@@ -80,6 +80,6 @@ The addon supports features from certain client modifications that are popular i
 **Disclaimer**: Some servers may have specific rules regarding the use of client modifications. Please check your server's policy to ensure they are allowed before using them.
 
 ## Information  
-- **Addon Version:** 1.15.0  
+- **Addon Version:** 1.15.1  
 - **Game Version:** 3.3.5a (WotLK)  
 - **Author:** Khal  
