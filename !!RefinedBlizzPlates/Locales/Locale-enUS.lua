@@ -156,10 +156,6 @@ L["Icon Outside"] = true
 L["Icon Left"] = true
 L["Icon Right"] = true
 L["Changes the cast bar's width layout."] = true
-L["Show Changes"] = true
-L["Shows again the notice about the nameplate style rework."] = true
-L["Nameplate styles were reworked in v1.13.0: every style now shares the same layout, where a |cffffd100Global Offset X|r of 0 centers the health bar and the name is centered on it. Some settings may need adjusting.\n\nThe style (formerly \"Preset\") is now set in |cffffd100Health Bar > Style|r, and |cffffd100Cast Bar > Style|r can use a different one or match the health bar."] = true
-L["What to do:\n- |cffffd100Blizzard|r was replaced by |cffffd100Classic|r. To move the name back above the health bar, set |cffffd100Text > Name Text > Offset Y|r to %.1f and |cffffd100Offset X|r to %.1f.\n- If you used |cffffd100Blizzard|r or had changed |cffffd100General > Global Offset X|r, subtract %.1f to keep your old position."] = true
 L["Global Scale"] = true
 L["Scales both the visual size and the clickbox of nameplates."] = true
 L["Global Offset X"] = true
@@ -436,7 +432,8 @@ L["These settings will replace some of BattleGroundHealers’ icon configuration
 
 -- Totems --
 L["Totems"] = true
-L["Totem Icon"] = true
+L["Totem List"] = true
+L["Totem and Blacklist Icons"] = true
 L["Adjusts the icon size of all Totem and Blacklisted units."] = true
 L["Adjusts the icon's vertical position for all Totem and Blacklisted units (does not affect plate clickbox)."] = true
 L["Show Reaction Border"] = true
@@ -454,7 +451,7 @@ L["Unit name"] = true
 L["Add the exact name of a unit whose nameplate you want to hide or replace with an icon."] = true
 L["Set target name"] = true
 L["Add to blacklist"] = true
-L["Reset"] = true
+L["Reset Blacklist"] = true
 L["Restore the default blacklist"] = true
 L["Are you sure you want to restore the default blacklist?"] = true
 L["Icon Path"] = true
